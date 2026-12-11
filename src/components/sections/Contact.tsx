@@ -105,7 +105,7 @@ export function Contact({ t }: { t: Dict["contact"] }) {
                   {t.topics.map((tp, i) => (
                     <label
                       key={tp}
-                      className={`cursor-pointer rounded-md border px-3 py-2 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
+                      className={`rounded-md border px-3 py-2 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
                         topic === i ? "border-accent bg-accent/10 text-fg" : "border-line text-fg-2 hover:border-line-strong hover:text-fg"
                       }`}
                     >

@@ -133,3 +133,12 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Cursor propio solo con ratón; en táctil no existe y en campos de texto se deja el de escritura */
+@media (pointer: fine) {
+  html { cursor: url("/cursors/arrow.svg") 4 2, auto; }
+  a, button, label, summary, [role="button"], [role="tab"], [role="option"], select {
+    cursor: url("/cursors/pointer.svg") 4 2, pointer;
+  }
+  input:not([type="radio"]):not([type="checkbox"]), textarea { cursor: text; }
+}

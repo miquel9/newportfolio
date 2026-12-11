@@ -221,7 +221,7 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
                         data-index={i}
                         onMouseMove={() => setActive(i)}
                         onClick={() => it.run()}
-                        className={`relative flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${isActive ? "text-fg" : "text-fg-2"}`}
+                        className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${isActive ? "text-fg" : "text-fg-2"}`}
                       >
                         {isActive ? <motion.span layoutId="cmd-active" className="absolute inset-0 rounded-lg border border-line bg-surface-2" transition={{ type: "spring", stiffness: 600, damping: 40 }} /> : null}
                         <Icon className={`relative size-4 shrink-0 ${isActive ? "text-accent" : "text-fg-3"}`} aria-hidden />

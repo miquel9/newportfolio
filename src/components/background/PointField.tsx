@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
  * Fondo vivo: un terreno de puntos (estilo nube LiDAR) visto en perspectiva.
  * - El terreno avanza despacio y acelera con el scroll.
  * - El cursor levanta e ilumina los puntos cercanos.
+ * - Cada clic lanza una onda que recorre el terreno.
  * Canvas 2D, densidad adaptada al tamaño de pantalla, DPR limitado, se pausa
  * cuando la pestaña no está visible y respeta prefers-reduced-motion.
  */
@@ -81,13 +82,20 @@ export function PointField() {
       mouse.ty = -9999;
     };
 
+    const ripples: { x: number; y: number; born: number }[] = [];
+    const onDown = (e: PointerEvent) => {
+      if ((e.target as HTMLElement).closest("input, textarea, [role=dialog]")) return;
+      ripples.push({ x: e.clientX, y: e.clientY, born: performance.now() });
+      if (ripples.length > 4) ripples.shift();
+    };
+    const RIPPLE_LIFE = 1800;
+
     let scrollY = window.scrollY;
     let scrollVel = 0;
     let lastScroll = scrollY;
     const onScroll = () => {
       scrollY = window.scrollY;
     };
-
 
     const DEPTH = 9;
     const NEAR = 0.6;
@@ -116,6 +124,7 @@ export function PointField() {
       travel += dt * 0.00018 + scrollVel * 0.0022;
 
       ctx.clearRect(0, 0, w, h);
+      while (ripples.length && now - ripples[0].born > RIPPLE_LIFE) ripples.shift();
 
       const horizon = h * 0.42;
       const camH = 1.35;
@@ -154,15 +163,25 @@ export function PointField() {
             sy -= infl * 26 * Math.min(1.5, 1.6 / z);
             sx += (dx / Math.sqrt(d2 + 1)) * infl * 6;
           }
+
+          let wave = 0;
+          for (const rp of ripples) {
+            const age = (now - rp.born) / RIPPLE_LIFE;
+            const ring = age * Math.max(w, h) * 0.9;
+            const d = Math.hypot(sx - rp.x, sy - rp.y) - ring;
+            if (d > -60 && d < 60) wave += Math.exp(-(d * d) / 900) * (1 - age);
+          }
+          if (wave > 0.001) sy -= wave * 28 * Math.min(1.5, 1.6 / z);
           if (sy < -10 || sy > h + 10) continue;
 
-          const mix = Math.min(1, Math.max(0, (y + 0.6) / 1.2) + infl * 0.6);
+          const glow = infl + wave * 1.3;
+          const mix = Math.min(1, Math.max(0, (y + 0.6) / 1.2) + glow * 0.6);
           const R = ar + (br - ar) * mix;
           const G = ag + (bg - ag) * mix;
           const B = ab + (bb - ab) * mix;
-          const alpha = Math.min(1, depthFade * baseAlpha * (0.5 + mix * 0.5) + infl * 0.6);
+          const alpha = Math.min(1, depthFade * baseAlpha * (0.5 + mix * 0.5) + glow * 0.6);
           ctx.fillStyle = `rgba(${R | 0},${G | 0},${B | 0},${alpha.toFixed(3)})`;
-          const s = size * (1 + infl * 1.4);
+          const s = size * (1 + glow * 1.4);
           ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
 
         }
@@ -199,6 +218,7 @@ export function PointField() {
     document.addEventListener("visibilitychange", onVisibility);
     if (!reduced) {
       window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("pointerdown", onDown, { passive: true });
       document.addEventListener("pointerleave", onLeave);
     }
     start();
@@ -210,6 +230,7 @@ export function PointField() {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
       document.removeEventListener("pointerleave", onLeave);
     };
   }, []);
