@@ -13,7 +13,6 @@ import {
   FolderGit2,
   Globe,
   Home,
-  Layers,
   Mail,
   SunMoon,
   User,
@@ -33,7 +32,7 @@ type Item = {
   run: () => void;
 };
 
-type Props = { lang: Lang; t: Dict["cmd"]; nav: Dict["nav"]; stack: string; titles: Record<string, string> };
+type Props = { lang: Lang; t: Dict["cmd"]; nav: Dict["nav"]; titles: Record<string, string> };
 
 const normalize = (s: string) =>
   s
@@ -41,7 +40,7 @@ const normalize = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
-export function CommandPalette({ lang, t, nav, stack, titles }: Props) {
+export function CommandPalette({ lang, t, nav, titles }: Props) {
   const { paletteOpen, setPaletteOpen, openProject, toggleTheme } = useUI();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -71,15 +70,14 @@ export function CommandPalette({ lang, t, nav, stack, titles }: Props) {
     () => [
       { id: "nav-home", group: "nav", label: t.home, icon: Home, run: () => scrollTo("inicio") },
       { id: "nav-projects", group: "nav", label: nav.projects, icon: FolderGit2, run: () => scrollTo("proyectos") },
-      { id: "nav-pipeline", group: "nav", label: nav.pipeline, icon: Workflow, run: () => scrollTo("sistema") },
-      { id: "nav-stack", group: "nav", label: stack, icon: Layers, run: () => scrollTo("stack") },
+      { id: "nav-skills", group: "nav", label: nav.skills, icon: Workflow, run: () => scrollTo("lo-que-hago") },
       { id: "nav-about", group: "nav", label: nav.about, icon: User, run: () => scrollTo("sobre-mi") },
       { id: "nav-contact", group: "nav", label: nav.contact, icon: AtSign, run: () => scrollTo("contacto") },
       ...projectIds.map<Item>((id) => ({
         id: `project-${id}`,
         group: "projects",
         label: titles[id],
-        meta: projects[id].stack.slice(0, 3).join(" · "),
+        meta: projects[id].stack.slice(0, 3).join(", "),
         icon: Boxes,
         run: () => openProject(id),
       })),
@@ -122,7 +120,7 @@ export function CommandPalette({ lang, t, nav, stack, titles }: Props) {
       { id: "linkedin", group: "links", label: "LinkedIn", meta: "navarretedelanuza", icon: ArrowUpRight, run: () => window.open(site.linkedin, "_blank", "noopener") },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lang, t, nav, stack, titles],
+    [lang, t, nav, titles],
   );
 
   const filtered = useMemo(() => {

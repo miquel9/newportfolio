@@ -1,5 +1,4 @@
-// Datos que no dependen del idioma: contacto, enlaces, stack e imágenes de cada proyecto.
-// Los textos traducibles viven en ./dictionaries.
+// Datos que no cambian con el idioma. Los textos están en ./dictionaries.
 
 export const site = {
   name: "Miquel Navarrete",
@@ -9,39 +8,26 @@ export const site = {
   github: "https://github.com/miquel9",
   linkedin: "https://www.linkedin.com/in/navarretedelanuza",
   url: "https://miquelnavarrete.vercel.app",
-  location: "València, ES",
-  coords: "39.47°N 0.38°W",
 } as const;
 
-export const projectIds = [
-  "kinema",
-  "medidor",
-  "running",
-  "arcade",
-  "f1gest",
-  "presupuestos",
-  "noticias",
-] as const;
+export const projectIds = ["kinema", "medidor", "running", "arcade", "f1gest", "presupuestos", "noticias"] as const;
 export type ProjectId = (typeof projectIds)[number];
 
-export type MediaKey = string;
-export type Media = { key: MediaKey; src: string; w: number; h: number; srcDark?: string };
+export type Media = { key: string; src: string; w: number; h: number; srcDark?: string };
 
 export type ProjectData = {
   id: ProjectId;
-  index: string;
+  /** featured: tarjeta grande en la rejilla; more: fila en la lista de abajo */
+  layout: "lead" | "tall" | "wide" | "more";
   stack: string[];
   media: Media[];
-  /** Área de la tarjeta en el bento grid */
-  area: "hero" | "tall" | "wide" | "small";
   award?: boolean;
 };
 
 export const projects: Record<ProjectId, ProjectData> = {
   kinema: {
     id: "kinema",
-    index: "01",
-    area: "hero",
+    layout: "lead",
     stack: ["Python", "OpenCV", "YOLO Pose", "RoboDK", "UR5"],
     media: [
       { key: "live", src: "/img/kinema-vivo.jpg", w: 605, h: 455 },
@@ -50,9 +36,8 @@ export const projects: Record<ProjectId, ProjectData> = {
   },
   medidor: {
     id: "medidor",
-    index: "02",
-    area: "tall",
-    stack: ["Python", "Flutter", "OpenCV", "Calibración"],
+    layout: "tall",
+    stack: ["Python", "Flutter", "OpenCV"],
     media: [
       { key: "raw", src: "/img/medida-raw.jpg", w: 601, h: 800 },
       { key: "annotated", src: "/img/medida-anotada.jpg", w: 601, h: 800 },
@@ -60,8 +45,7 @@ export const projects: Record<ProjectId, ProjectData> = {
   },
   running: {
     id: "running",
-    index: "03",
-    area: "wide",
+    layout: "wide",
     stack: ["Java", "JavaFX", "Scene Builder", "GPX"],
     media: [
       { key: "summary", src: "/img/running/resumen-claro.jpg", srcDark: "/img/running/resumen-oscuro.jpg", w: 1280, h: 686 },
@@ -72,8 +56,7 @@ export const projects: Record<ProjectId, ProjectData> = {
   },
   arcade: {
     id: "arcade",
-    index: "04",
-    area: "wide",
+    layout: "wide",
     award: true,
     stack: ["Arduino", "C++", "SketchUp", "Tinkercad"],
     media: [
@@ -84,44 +67,52 @@ export const projects: Record<ProjectId, ProjectData> = {
   },
   f1gest: {
     id: "f1gest",
-    index: "05",
-    area: "small",
-    stack: ["C#", ".NET", "WinForms", "Entity Framework", "SQL Server"],
+    layout: "more",
+    stack: ["C#", ".NET", "Entity Framework", "SQL Server"],
     media: [{ key: "admin", src: "/img/f1gest-admin.png", w: 1264, h: 812 }],
   },
   presupuestos: {
     id: "presupuestos",
-    index: "06",
-    area: "small",
-    stack: ["React", "TypeScript", "Tailwind", "PDF"],
+    layout: "more",
+    stack: ["React", "TypeScript", "Tailwind"],
     media: [{ key: "quote", src: "/img/navarrete-presupuesto.png", w: 1024, h: 488 }],
   },
   noticias: {
     id: "noticias",
-    index: "07",
-    area: "small",
-    stack: ["n8n", "Gemini", "Telegram", "JavaScript"],
+    layout: "more",
+    stack: ["n8n", "Gemini", "Telegram"],
     media: [{ key: "flow", src: "/img/n8n-workflow.png", w: 1024, h: 469 }],
   },
 };
 
-export const logos = [
-  { name: "Python", file: "python" },
-  { name: "Java", file: "openjdk" },
-  { name: "TypeScript", file: "typescript" },
-  { name: "JavaScript", file: "javascript" },
-  { name: "React", file: "react" },
-  { name: "Next.js", file: "nextdotjs" },
-  { name: "Tailwind CSS", file: "tailwindcss" },
-  { name: "OpenCV", file: "opencv" },
-  { name: "n8n", file: "n8n" },
-  { name: "Gemini", file: "googlegemini" },
-  { name: "Telegram", file: "telegram" },
-  { name: "Flutter", file: "flutter" },
-  { name: "C#  /  .NET", file: "csharp" },
-  { name: "C++", file: "cplusplus" },
-  { name: "HTML5", file: "html5" },
-  { name: "Git", file: "git" },
-  { name: "GitHub", file: "github" },
-  { name: "Linux", file: "linux" },
-] as const;
+export const stackGroupIds = ["languages", "vision", "web", "tools"] as const;
+export type StackGroupId = (typeof stackGroupIds)[number];
+
+export const stack: Record<StackGroupId, { name: string; logo?: string }[]> = {
+  languages: [
+    { name: "Python", logo: "python" },
+    { name: "Java", logo: "openjdk" },
+    { name: "C#", logo: "csharp" },
+    { name: "C++", logo: "cplusplus" },
+    { name: "TypeScript", logo: "typescript" },
+    { name: "JavaScript", logo: "javascript" },
+  ],
+  vision: [
+    { name: "OpenCV", logo: "opencv" },
+    { name: "YOLO" },
+    { name: "Gemini", logo: "googlegemini" },
+    { name: "n8n", logo: "n8n" },
+  ],
+  web: [
+    { name: "React", logo: "react" },
+    { name: "Next.js", logo: "nextdotjs" },
+    { name: "Tailwind CSS", logo: "tailwindcss" },
+    { name: "Flutter", logo: "flutter" },
+  ],
+  tools: [
+    { name: "Git", logo: "git" },
+    { name: "GitHub", logo: "github" },
+    { name: "Linux", logo: "linux" },
+    { name: "Arduino" },
+  ],
+};

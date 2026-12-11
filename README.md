@@ -7,10 +7,10 @@ Toda la web se prerenderiza como estática y se despliega en Vercel sin configur
 
 ## Dirección visual
 
-"Point cloud / telemetría": un terreno de puntos estilo LiDAR en canvas que avanza con el scroll,
-reacciona al cursor y lanza detecciones simuladas; superficies obsidiana, cobalto eléctrico como
-primario, cian como secundario y ámbar como color de señal. Geist para lectura y titulares,
-JetBrains Mono para metadatos, métricas y stack. Referencias: Linear, Vercel, Raycast y Stripe.
+Lo único llamativo es el fondo: un terreno de puntos estilo LiDAR en canvas que avanza con el
+scroll y reacciona al cursor. Todo lo demás va callado: Geist para el texto, JetBrains Mono solo
+para datos técnicos reales y cobalto como único color de acento. Las reglas de diseño, texto y
+código están en [`.claude/skills/human-craft/SKILL.md`](.claude/skills/human-craft/SKILL.md).
 
 - `⌘K` / `Ctrl+K` abre la paleta de comandos (navegación, proyectos, tema, idioma, copiar correo).
 - Tema oscuro por defecto y tema claro opcional (se recuerda en `localStorage`).

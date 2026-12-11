@@ -78,7 +78,6 @@ export function ProjectSheet({ t, texts }: Props) {
             animate={reduce ? { opacity: 1 } : { x: 0, y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 260, damping: 32 }}
-            style={{}}
           >
             <SheetBody key={project} id={project} t={t} text={texts[project]} onClose={closeProject} onPrev={() => go(-1)} onNext={() => go(1)} nextTitle={texts[projectIds[(idx + 1) % projectIds.length]].title} />
           </motion.div>
@@ -115,12 +114,8 @@ function SheetBody({
 
   return (
     <>
-      <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 font-mono text-[11px] text-fg-3">
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="text-accent">{p.index}</span>
-          <span className="text-line-strong">/</span>
-          <span className="truncate">{text.status}</span>
-        </span>
+      <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 text-sm text-fg-3">
+        <span className="truncate">{text.status}</span>
         <div className="flex items-center gap-1">
           <button type="button" onClick={onPrev} aria-label={t.prev} className="grid size-8 place-items-center rounded-lg text-fg-2 hover:bg-surface-2 hover:text-fg">
             <ArrowLeft className="size-4" aria-hidden />
@@ -130,7 +125,7 @@ function SheetBody({
           </button>
           <button type="button" onClick={onClose} aria-label={t.close} className="ml-1 flex h-8 items-center gap-1.5 rounded-lg border border-line px-2 text-fg-2 hover:border-line-strong hover:text-fg">
             <X className="size-3.5" aria-hidden />
-            <kbd className="text-[10px]">esc</kbd>
+            <kbd className="font-mono text-[11px]">esc</kbd>
           </button>
         </div>
       </header>
@@ -138,7 +133,7 @@ function SheetBody({
       <div className="flex-1 overflow-y-auto overscroll-contain">
         <div className="px-5 pb-6 pt-6 md:px-8">
           {p.award ? (
-            <p className="mb-3 flex items-center gap-2 font-mono text-xs text-signal">
+            <p className="mb-3 flex items-center gap-2 text-sm text-signal">
               <Trophy className="size-4" aria-hidden />
               {text.status}
             </p>
@@ -149,7 +144,6 @@ function SheetBody({
           <p className="mt-2 text-lg text-fg-2">{text.kind}</p>
         </div>
 
-        {/* Galería */}
         <div className="px-5 md:px-8">
           <div className="overflow-hidden rounded-xl border border-line bg-bg-2">
             <div className="relative w-full" style={{ aspectRatio: `${media.w} / ${media.h}`, maxHeight: "58vh" }}>
@@ -170,7 +164,7 @@ function SheetBody({
                         id={`${tabsId}-${i}`}
                         aria-selected={tab === i}
                         onClick={() => setTab(i)}
-                        className={`relative rounded-md px-2.5 py-1.5 font-mono text-[11px] transition-colors ${tab === i ? "text-fg" : "text-fg-3 hover:text-fg-2"}`}
+                        className={`relative rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${tab === i ? "text-fg" : "text-fg-3 hover:text-fg-2"}`}
                       >
                         {tab === i ? <motion.span layoutId={`${tabsId}-pill`} className="absolute inset-0 rounded-md bg-surface-2" /> : null}
                         <span className="relative">{text.media[m.key]?.label}</span>
@@ -181,7 +175,7 @@ function SheetBody({
                   <span />
                 )}
                 {hasDark && media.srcDark ? (
-                  <div role="group" aria-label={t.appTheme} className="flex rounded-md border border-line p-0.5 font-mono text-[11px]">
+                  <div role="group" aria-label={t.appTheme} className="flex rounded-md border border-line p-0.5 text-[13px]">
                     {[
                       { v: false, l: t.light },
                       { v: true, l: t.dark },
@@ -208,25 +202,22 @@ function SheetBody({
             <p>{text.summary}</p>
             {text.detail ? <p>{text.detail}</p> : null}
           </div>
-          <div className="space-y-6 font-mono text-xs">
-            {text.metrics.length ? (
+          <div className="space-y-6 text-sm">
+            {text.facts.length ? (
               <dl className="space-y-2">
-                {text.metrics.map((m) => (
+                {text.facts.map((m) => (
                   <div key={m.k} className="flex justify-between gap-4 border-b border-line pb-2">
-                    <dt className="uppercase tracking-wider text-fg-3">{m.k}</dt>
+                    <dt className="text-fg-3">{m.k}</dt>
                     <dd className="text-right text-fg">{m.v}</dd>
                   </div>
                 ))}
               </dl>
             ) : null}
             <div>
-              <p className="mb-2 uppercase tracking-wider text-fg-3">{t.stack}</p>
+              <p className="mb-2 text-fg-3">{t.stack}</p>
               <ul className="space-y-1.5 text-fg-2">
                 {p.stack.map((s) => (
-                  <li key={s} className="flex items-center gap-2">
-                    <span className="size-1 rounded-full bg-accent" />
-                    {s}
-                  </li>
+                  <li key={s}>{s}</li>
                 ))}
               </ul>
             </div>
@@ -239,7 +230,7 @@ function SheetBody({
           className="group flex w-full items-center justify-between border-t border-line px-5 py-5 text-left transition-colors hover:bg-surface-2 md:px-8"
         >
           <span>
-            <span className="block font-mono text-[11px] uppercase tracking-wider text-fg-3">{t.next}</span>
+            <span className="block text-sm text-fg-3">{t.next}</span>
             <span className="mt-1 block text-lg font-medium">{nextTitle}</span>
           </span>
           <ArrowRight className="size-5 text-fg-2 transition-transform group-hover:translate-x-1" aria-hidden />

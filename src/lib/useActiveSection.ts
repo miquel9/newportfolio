@@ -22,4 +22,4 @@ export function useActiveSection(ids: readonly string[]) {
   return active;
 }
 
-export const sectionIds = ["inicio", "proyectos", "sistema", "stack", "sobre-mi", "contacto"] as const;
+export const sectionIds = ["inicio", "proyectos", "lo-que-hago", "sobre-mi", "contacto"] as const;

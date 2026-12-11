@@ -1,6 +1,5 @@
-import type { ProjectId } from "../site";
+import type { ProjectId, StackGroupId } from "../site";
 
-type KV = { k: string; v: string };
 type MediaText = { label: string; alt: string };
 export type ProjectText = {
   title: string;
@@ -8,7 +7,7 @@ export type ProjectText = {
   kind: string;
   summary: string;
   detail?: string;
-  metrics: KV[];
+  facts: { k: string; v: string }[];
   media: Record<string, MediaText>;
 };
 
@@ -16,70 +15,62 @@ const defineProjects = (p: Record<ProjectId, ProjectText>) => p;
 
 const es = {
   meta: {
-    title: "Miquel Navarrete · Visión por computador, IA y software a medida",
+    title: "Miquel Navarrete, estudiante de Ingeniería Informática",
     description:
-      "Estudiante de Ingeniería Informática en la UPV. Construyo sistemas de visión por computador, automatizaciones con IA y aplicaciones para negocios reales.",
-    ogTagline: "Visión por computador · Automatización con IA · Software a medida",
+      "Estudio Ingeniería Informática en la UPV. Aquí están mis proyectos de visión por computador, automatización con IA y aplicaciones para negocios.",
   },
   skip: "Saltar al contenido",
   nav: {
     projects: "Proyectos",
-    pipeline: "Qué hago",
+    skills: "Lo que hago",
     about: "Sobre mí",
     contact: "Contacto",
-    command: "Buscar…",
+    command: "Buscar",
     toLight: "Cambiar a tema claro",
     toDark: "Cambiar a tema oscuro",
     language: "Idioma",
   },
   hero: {
-    role: "Ingeniería Informática · UPV",
-    status: "Abierto a prácticas y proyectos",
+    intro: "Soy Miquel, estudiante de Ingeniería Informática en la UPV.",
     lines: ["Hago que las", "máquinas vean", "y se muevan."],
-    sub: "Visión por computador, automatización con IA y aplicaciones a medida. Software que sale de la pantalla y toca el mundo real.",
+    sub: "Ahora estoy con Kinema Nexus, un brazo robótico que copia los movimientos de una persona a través de una cámara. También hago automatizaciones con IA y alguna herramienta para negocios, como la que usa una carpintería de aluminio para sus presupuestos.",
     primary: "Escríbeme",
     secondary: "Ver proyectos",
-    hint: "para navegar",
   },
   feed: {
-    label: "cam_01 · kinema nexus",
-    live: "EN VIVO",
-    tracking: "pose detectada",
     alt: "Un operador con los brazos levantados; la cámara marca hombros, codos y muñecas y muestra los ángulos 73,1 y 80,9 grados",
-    joints: "articulaciones",
-    elbowL: "codo izq.",
-    elbowR: "codo der.",
-    target: "destino",
+    caption: "Una prueba de Kinema Nexus. YOLO Pose marca hombros, codos y muñecas, y con esos puntos calculo el ángulo que recibe el robot.",
+    elbowL: "Codo izquierdo",
+    elbowR: "Codo derecho",
   },
   work: {
-    eyebrow: "Proyectos",
-    heading: "Lo que he construido",
-    sub: "Siete proyectos, de la visión por computador al hardware. Pulsa cualquiera para ver el detalle.",
+    heading: "Proyectos",
+    moreHeading: "Otros proyectos",
+    moreSub: "Más pequeños: uno de clase y dos que se usan cada día.",
     open: "Ver detalle",
     close: "Cerrar",
-    stack: "Stack",
+    stack: "Hecho con",
     screens: "Pantallas",
     appTheme: "Tema de la app",
     light: "Claro",
     dark: "Oscuro",
-    award: "1.er premio",
     scan: "Pasa el cursor para medir",
-    prev: "Anterior",
+    prev: "Proyecto anterior",
     next: "Siguiente",
   },
   projects: defineProjects({
     kinema: {
       title: "Kinema Nexus",
-      status: "DAIDALONIC · en desarrollo, en equipo",
+      status: "DAIDALONIC, en desarrollo y en equipo",
       kind: "Teleoperación de un brazo UR5 con visión por computador",
       summary:
-        "Una cámara sigue el brazo del operador y el robot repite el movimiento. Detecto las articulaciones con YOLO Pose y calculo ángulos de hombro y codo.",
+        "Una cámara sigue el brazo del operador y el robot repite el movimiento. Detecto las articulaciones con YOLO Pose y calculo los ángulos de hombro y codo.",
       detail:
-        "El sistema valida cada posición antes de enviarla: limita el recorrido para que el efector nunca atraviese la mesa de trabajo. Lo validamos primero en simulación con RoboDK, a lo largo de 21 fases documentadas.",
-      metrics: [
-        { k: "robot", v: "UR5" },
-        { k: "modelo", v: "YOLO Pose" },
-        { k: "fases", v: "21" },
+        "Antes de mandar una posición al robot, el sistema la comprueba y limita el recorrido para que el efector nunca atraviese la mesa. Lo probamos primero en simulación con RoboDK, en 21 fases documentadas.",
+      facts: [
+        { k: "Robot", v: "UR5" },
+        { k: "Detección", v: "YOLO Pose" },
+        { k: "Fases en simulación", v: "21" },
       ],
       media: {
         live: { label: "En vivo", alt: "Un operador con los brazos levantados; la cámara marca hombros, codos y muñecas con sus ángulos" },
@@ -91,29 +82,26 @@ const es = {
       status: "Prototipo en desarrollo",
       kind: "App Android que mide objetos con la cámara",
       summary:
-        "Pones una tarjeta de tamaño normalizado junto al objeto y la app calcula sus medidas reales, con el margen de error incluido.",
+        "Pones una tarjeta normal al lado del objeto y la app saca sus medidas reales, con el margen de error.",
       detail:
-        "En la foto de ejemplo detecta la tarjeta como referencia y mide la pieza roja: 44,1 por 28,6 mm. Todavía estoy afinando la precisión con fotos reales y preparando el reconocimiento con ML.",
-      metrics: [
-        { k: "ref", v: "ID-1 · 85,60×53,98" },
-        { k: "pieza", v: "44,1×28,6 mm" },
-        { k: "error", v: "±1,0 mm" },
+        "En la foto de ejemplo usa la tarjeta como referencia y mide la pieza roja: 44,1 por 28,6 mm. Sigo afinando la precisión con fotos reales y preparando el reconocimiento con ML.",
+      facts: [
+        { k: "Referencia", v: "Tarjeta ID-1, 85,60 × 53,98 mm" },
+        { k: "Pieza medida", v: "44,1 × 28,6 mm" },
+        { k: "Margen", v: "± 1,0 mm" },
       ],
       media: {
-        raw: { label: "Entrada", alt: "Una tarjeta bancaria y una pieza roja sobre una mesa de madera, antes de medir" },
+        raw: { label: "Foto original", alt: "Una tarjeta bancaria y una pieza roja sobre una mesa de madera, antes de medir" },
         annotated: { label: "Medida", alt: "La misma foto con la tarjeta marcada como referencia y la pieza medida: 44,1 por 28,6 mm" },
       },
     },
     running: {
       title: "Running la Safor",
-      status: "Proyecto de la UPV · Java",
-      kind: "App de escritorio para corredores",
+      status: "Proyecto de la UPV",
+      kind: "App de escritorio en Java para corredores",
       summary:
-        "Importa rutas GPX, las dibuja sobre un mapa y calcula ritmo, desnivel y calorías. Resumen mensual con objetivos, anotaciones sobre el mapa y tema claro u oscuro.",
-      metrics: [
-        { k: "entrada", v: "GPX" },
-        { k: "temas", v: "claro / oscuro" },
-      ],
+        "Importa rutas GPX, las pinta sobre un mapa y calcula ritmo, desnivel y calorías. Tiene un resumen mensual con objetivos, notas sobre el mapa y tema claro u oscuro.",
+      facts: [{ k: "Formato de rutas", v: "GPX" }],
       media: {
         summary: { label: "Resumen", alt: "Resumen mensual con distancia, tiempo, desnivel, calorías y objetivo" },
         route: { label: "Ruta", alt: "Ruta GPX dibujada sobre el mapa con velocidad, desnivel y perfil de altitud" },
@@ -123,101 +111,95 @@ const es = {
     },
     arcade: {
       title: "Mesa arcade",
-      status: "1.er premio · Feria Tecnológica UPV 2024",
+      status: "Primer premio en la Feria Tecnológica UPV 2024",
       kind: "Hardware con Arduino y C++",
       summary:
-        "Una mesa de juegos con matriz de LEDs RGB y pantalla LCD. Modelé la carcasa en SketchUp, simulé el circuito en Tinkercad y la programé en C++ sobre Arduino: Snake y Tetris.",
-      detail: "Proyecto de Bachillerato en el IES La Patacona, curso 2023/24.",
-      metrics: [
-        { k: "juegos", v: "Snake · Tetris" },
-        { k: "curso", v: "2023/24" },
-      ],
+        "Una mesa de juegos con una matriz de LEDs RGB y una pantalla LCD. Modelé la carcasa en SketchUp, simulé el circuito en Tinkercad y programé el Snake y el Tetris en C++.",
+      detail: "La hice en el Bachillerato, en el IES La Patacona, curso 2023/24.",
+      facts: [{ k: "Juegos", v: "Snake y Tetris" }],
       media: {
-        result: { label: "Resultado", alt: "Cuatro fotos de la mesa arcade terminada: pegatinas, botones laterales y pantalla de juego" },
-        model: { label: "Modelado 3D", alt: "Modelo 3D de la mesa arcade hecho en SketchUp, visto desde varios lados" },
+        result: { label: "Terminada", alt: "Cuatro fotos de la mesa arcade terminada: pegatinas, botones laterales y pantalla de juego" },
+        model: { label: "Modelo 3D", alt: "Modelo 3D de la mesa arcade hecho en SketchUp, visto desde varios lados" },
         circuit: { label: "Circuito", alt: "Esquema del circuito, tira de LEDs, pantalla LCD y cableado montado" },
       },
     },
     f1gest: {
       title: "F1Gest",
-      status: "Proyecto de prácticas · UPV",
+      status: "Prácticas de la UPV",
       kind: "Gestión de un campeonato de F1 en C#",
       summary:
-        "Un panel de control de carrera: da de alta pilotos, los contrata en una escudería, los añade a la carrera y anota incidentes. Los comisarios los investigan y sancionan.",
+        "Un panel de control de carrera: das de alta pilotos, los fichas en una escudería, los metes en la carrera y apuntas los incidentes para que los comisarios los sancionen.",
       detail:
-        "La lógica está separada de la interfaz en una librería de clases con Entity Framework sobre SQL Server, y la cubren pruebas de diseño de objetos para cada entidad.",
-      metrics: [{ k: "capas", v: "UI · lógica · datos" }],
+        "La lógica va en una librería de clases aparte, con Entity Framework sobre SQL Server, y cada entidad tiene sus pruebas.",
+      facts: [],
       media: {
         admin: { label: "Administrador", alt: "Panel de administración de F1Gest con las acciones laterales y la tabla de pilotos penalizados" },
       },
     },
     presupuestos: {
       title: "Presupuestos",
-      status: "En uso · Navarrete Hnos Aluminio",
+      status: "En uso en Navarrete Hnos Aluminio",
       kind: "Herramienta para una carpintería de aluminio",
       summary:
-        "Calcula el precio de ventanas, correderas y persianas según las medidas, guarda clientes y saca presupuestos y facturas en PDF.",
-      metrics: [{ k: "salida", v: "PDF" }],
+        "Calcula el precio de ventanas, correderas y persianas a partir de las medidas, guarda los clientes y saca presupuestos y facturas en PDF.",
+      facts: [],
       media: {
         quote: { label: "Presupuesto", alt: "Pantalla de un presupuesto generado con líneas de producto, medidas e importes" },
       },
     },
     noticias: {
       title: "Prensa en Telegram",
-      status: "Cron · cada día a las 08:00",
-      kind: "Automatización con IA",
+      status: "Me llega cada día a las 8:00",
+      kind: "Automatización con n8n y Gemini",
       summary:
-        "Un flujo de n8n lee varios periódicos por RSS, elimina duplicados, pide a Gemini un resumen por temas y lo envía a mi Telegram.",
-      metrics: [{ k: "cron", v: "0 8 * * *" }],
+        "Un flujo de n8n lee varios periódicos por RSS, quita los duplicados, le pide a Gemini un resumen por temas y me lo manda por Telegram.",
+      facts: [],
       media: {
         flow: { label: "Flujo", alt: "Diagrama del flujo de n8n con nodos RSS, filtrado, Gemini y Telegram" },
       },
     },
   }),
-  pipeline: {
-    eyebrow: "Qué hago",
-    heading: "De la cámara a la acción",
-    sub: "Pienso cada proyecto como un sistema: algo que percibe, algo que decide y algo que entrega un resultado útil.",
+  skills: {
+    heading: "Lo que hago",
     used: "Lo he usado en",
-    stages: [
+    items: [
       {
-        tag: "percibir",
         title: "Visión por computador",
-        text: "Detectar personas, objetos y medidas en imágenes o vídeo, y convertir lo que ve la cámara en datos que un programa o un robot pueda usar.",
-        proof: "Kinema Nexus, Medidor",
+        text: "Detectar personas, objetos y medidas en fotos o vídeo, y convertir lo que ve la cámara en datos que un programa o un robot pueda usar.",
+        projects: ["kinema", "medidor"] as ProjectId[],
       },
       {
-        tag: "procesar",
         title: "Automatización con IA",
-        text: "Flujos que trabajan solos: recogen información, la limpian, la resumen con un modelo de lenguaje y la entregan donde la necesites.",
-        proof: "Prensa en Telegram",
+        text: "Flujos que trabajan solos: recogen información, la limpian, la resumen con un modelo de lenguaje y te la dejan donde la necesites.",
+        projects: ["noticias"] as ProjectId[],
       },
       {
-        tag: "entregar",
         title: "Aplicaciones a medida",
-        text: "Herramientas web y de escritorio que resuelven un trabajo concreto de un negocio, desde la idea hasta que se usan cada día.",
-        proof: "Presupuestos, Running la Safor, F1Gest",
+        text: "Herramientas web y de escritorio para un trabajo concreto de un negocio, desde la primera idea hasta que se usan a diario.",
+        projects: ["presupuestos", "running", "f1gest"] as ProjectId[],
       },
     ],
-  },
-  stack: {
-    eyebrow: "Stack",
-    heading: "Herramientas con las que trabajo",
   },
   about: {
-    eyebrow: "Sobre mí",
+    heading: "Sobre mí",
     statement:
       "Me interesa lo que pasa cuando el software sale de la pantalla: una cámara que entiende lo que ve, un robot que repite un gesto, un flujo que trabaja solo. Y también las herramientas pequeñas que un negocio usa todos los días.",
-    log: [
-      { ref: "HEAD", title: "DAIDALONIC · Kinema Nexus", text: "Parte del equipo de robótica y visión que teleopera un brazo industrial UR5." },
-      { ref: "en curso", title: "Ingeniería Informática, UPV", text: "Grado en la Universitat Politècnica de València." },
-      { ref: "2024", title: "1.er premio · Feria Tecnológica UPV", text: "Una mesa arcade con Arduino y C++: Snake, Tetris y matriz de LEDs RGB, con la carcasa modelada en 3D." },
+    timeline: [
+      { when: "Ahora", title: "DAIDALONIC, Kinema Nexus", text: "Estoy en el equipo de robótica y visión que teleopera un brazo industrial UR5." },
+      { when: "En curso", title: "Grado en Ingeniería Informática", text: "Universitat Politècnica de València." },
+      { when: "2024", title: "Primer premio, Feria Tecnológica UPV", text: "Con la mesa arcade de Arduino que hice en el Bachillerato." },
     ],
+    stackHeading: "Con qué trabajo",
+    stackGroups: {
+      languages: "Lenguajes",
+      vision: "Visión e IA",
+      web: "Web y móvil",
+      tools: "Herramientas",
+    } satisfies Record<StackGroupId, string>,
   },
   contact: {
-    eyebrow: "Contacto",
     heading: "¿Tienes algo en mente?",
-    sub: "Cuéntame qué necesitas y te respondo.",
+    sub: "Si tienes un proyecto, una oferta de prácticas o una pregunta sobre algo de lo que hay aquí, escríbeme.",
     copy: "Copiar correo",
     copied: "Copiado",
     legend: "Sobre qué quieres hablar",
@@ -226,30 +208,29 @@ const es = {
     namePh: "Cómo te llamas",
     msgLabel: "Mensaje",
     msgPh: "Qué necesitas y para cuándo",
-    help: "Se abrirá tu aplicación de correo con el mensaje listo.",
-    error: "Cuéntame un poco más, con unas pocas frases basta.",
-    send: "Enviar mensaje",
+    help: "Se abrirá tu aplicación de correo con el mensaje escrito.",
+    error: "Cuéntame un poco más, con un par de frases basta.",
+    send: "Abrir en mi correo",
   },
   cmd: {
-    title: "Paleta de comandos",
-    placeholder: "Escribe un comando o busca…",
-    empty: "Sin resultados",
-    groups: { nav: "Navegar", projects: "Proyectos", actions: "Acciones", links: "Enlaces" },
+    title: "Buscar en la web",
+    placeholder: "Busca una sección, un proyecto o una acción",
+    empty: "No hay nada con ese nombre",
+    groups: { nav: "Secciones", projects: "Proyectos", actions: "Acciones", links: "Enlaces" },
     home: "Inicio",
     copyEmail: "Copiar correo",
     copied: "Correo copiado",
     toggleTheme: "Cambiar tema",
-    switchLang: "Cambiar idioma:",
+    switchLang: "Ver en",
     write: "Escribir un correo",
     hints: { move: "moverse", open: "abrir", close: "cerrar" },
   },
-  telemetry: { section: "sección", scroll: "scroll", local: "VLC" },
-  footer: {
-    rights: "Todos los derechos reservados",
-    built: "Next.js · desplegado en Vercel",
-    top: "Volver arriba",
+  footer: { top: "Volver arriba" },
+  notFound: {
+    title: "Esta página no existe",
+    text: "Puede que el enlace esté mal escrito o que la haya quitado.",
+    back: "Volver al inicio",
   },
-  notFound: { title: "Esta ruta no existe", text: "La señal se ha perdido por el camino.", back: "Volver al inicio" },
 };
 
 export type Dict = typeof es;

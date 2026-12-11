@@ -6,7 +6,6 @@ import { useEffect, useRef } from "react";
  * Fondo vivo: un terreno de puntos (estilo nube LiDAR) visto en perspectiva.
  * - El terreno avanza despacio y acelera con el scroll.
  * - El cursor levanta e ilumina los puntos cercanos.
- * - De vez en cuando aparece una "detección" con su caja y su confianza.
  * Canvas 2D, densidad adaptada al tamaño de pantalla, DPR limitado, se pausa
  * cuando la pestaña no está visible y respeta prefers-reduced-motion.
  */
@@ -24,8 +23,6 @@ const parseColor = (value: string): RGB => {
   return m ? [Number(m[0]), Number(m[1]), Number(m[2])] : [80, 130, 255];
 };
 
-type Target = { col: number; row: number; born: number; life: number; score: string };
-
 export function PointField() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -38,13 +35,12 @@ export function PointField() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const root = document.documentElement;
 
-    let colors = { a: [75, 132, 255] as RGB, b: [56, 217, 240] as RGB, s: [255, 178, 36] as RGB, light: false };
+    let colors = { a: [75, 132, 255] as RGB, b: [56, 217, 240] as RGB, light: false };
     const readColors = () => {
       const cs = getComputedStyle(root);
       colors = {
         a: parseColor(cs.getPropertyValue("--accent")),
         b: parseColor(cs.getPropertyValue("--cyan")),
-        s: parseColor(cs.getPropertyValue("--signal")),
         light: root.dataset.theme === "light",
       };
     };
@@ -92,17 +88,6 @@ export function PointField() {
       scrollY = window.scrollY;
     };
 
-    const targets: Target[] = [];
-    const spawnTarget = (t: number) => {
-      targets.push({
-        col: Math.floor(cols * (0.2 + Math.random() * 0.6)),
-        row: Math.floor(rows * (0.35 + Math.random() * 0.5)),
-        born: t,
-        life: 2600 + Math.random() * 1800,
-        score: (0.82 + Math.random() * 0.17).toFixed(2),
-      });
-    };
-    let nextSpawn = 1200;
 
     const DEPTH = 9;
     const NEAR = 0.6;
@@ -144,10 +129,6 @@ export function PointField() {
       const travelWrap = ((travel % (DEPTH / rows)) + DEPTH / rows) % (DEPTH / rows);
       const rowOffset = Math.floor(travel / (DEPTH / rows));
 
-      // Guardamos la posición en pantalla de los puntos que tienen detección
-      const tpos: Record<string, [number, number, number]> = {};
-      const wanted = new Set(targets.map((tg) => `${tg.col}:${tg.row}`));
-
       for (let r = rows - 1; r >= 0; r--) {
         const z = NEAR + (r / rows) * DEPTH - travelWrap;
         if (z <= 0.2) continue;
@@ -184,44 +165,6 @@ export function PointField() {
           const s = size * (1 + infl * 1.4);
           ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
 
-          if (wanted.size && wanted.has(`${c}:${r}`)) tpos[`${c}:${r}`] = [sx, sy, z];
-        }
-      }
-
-      // Detecciones simuladas: caja con esquinas + etiqueta mono
-      if (!reduced) {
-        if (now > nextSpawn && targets.length < 3) {
-          spawnTarget(now);
-          nextSpawn = now + 1400 + Math.random() * 2200;
-        }
-        const [sr, sg, sb] = colors.s;
-        ctx.font = "500 10px ui-monospace, SFMono-Regular, monospace";
-        for (let i = targets.length - 1; i >= 0; i--) {
-          const tg = targets[i];
-          const age = (now - tg.born) / tg.life;
-          const p = tpos[`${tg.col}:${tg.row}`];
-          if (age >= 1 || !p) {
-            if (age >= 1) targets.splice(i, 1);
-            continue;
-          }
-          const fade = age < 0.15 ? age / 0.15 : age > 0.8 ? (1 - age) / 0.2 : 1;
-          const box = Math.max(14, 46 / p[2]);
-          const grow = 1 + (1 - Math.min(1, age / 0.15)) * 0.6;
-          const half = (box * grow) / 2;
-          const x0 = p[0] - half;
-          const y0 = p[1] - half;
-          const len = half * 0.45;
-          ctx.strokeStyle = `rgba(${sr},${sg},${sb},${(0.75 * fade).toFixed(3)})`;
-          ctx.lineWidth = 1.25;
-          ctx.beginPath();
-          // cuatro esquinas
-          ctx.moveTo(x0, y0 + len); ctx.lineTo(x0, y0); ctx.lineTo(x0 + len, y0);
-          ctx.moveTo(x0 + half * 2 - len, y0); ctx.lineTo(x0 + half * 2, y0); ctx.lineTo(x0 + half * 2, y0 + len);
-          ctx.moveTo(x0, y0 + half * 2 - len); ctx.lineTo(x0, y0 + half * 2); ctx.lineTo(x0 + len, y0 + half * 2);
-          ctx.moveTo(x0 + half * 2 - len, y0 + half * 2); ctx.lineTo(x0 + half * 2, y0 + half * 2); ctx.lineTo(x0 + half * 2, y0 + half * 2 - len);
-          ctx.stroke();
-          ctx.fillStyle = `rgba(${sr},${sg},${sb},${(0.85 * fade).toFixed(3)})`;
-          ctx.fillText(`obj ${tg.score}`, x0, y0 - 6);
         }
       }
 

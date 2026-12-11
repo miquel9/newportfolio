@@ -15,7 +15,7 @@ export function Nav({ lang, t }: Props) {
 
   const links = [
     { id: "proyectos", label: t.projects },
-    { id: "sistema", label: t.pipeline },
+    { id: "lo-que-hago", label: t.skills },
     { id: "sobre-mi", label: t.about },
     { id: "contacto", label: t.contact },
   ];
@@ -24,13 +24,10 @@ export function Nav({ lang, t }: Props) {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav
         aria-label="Principal"
-        className="mx-auto flex h-14 max-w-6xl items-center gap-2 rounded-2xl border border-line bg-surface-solid/80 pl-2 pr-2 shadow-[var(--shadow)] backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-surface-solid"
+        className="mx-auto flex h-14 max-w-6xl items-center gap-2 rounded-xl border border-line bg-surface-solid/85 pl-2 pr-2 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-surface-solid"
       >
         <a href="#inicio" className="group flex items-center gap-2.5 rounded-xl px-2 py-1.5" aria-label="Miquel Navarrete, inicio">
-          <span className="relative grid size-8 place-items-center overflow-hidden rounded-lg bg-accent font-mono text-[13px] font-semibold text-accent-ink">
-            mn
-            <span className="absolute inset-x-0 bottom-0 h-px bg-white/40" />
-          </span>
+          <span className="grid size-8 place-items-center rounded-md bg-fg text-[13px] font-semibold tracking-tight text-bg">mn</span>
           <span className="hidden font-medium tracking-tight sm:inline">Miquel Navarrete</span>
         </a>
 
@@ -81,7 +78,7 @@ export function Nav({ lang, t }: Props) {
                 lang={l}
                 aria-current={l === lang ? "true" : undefined}
                 title={langLabel[l].name}
-                className={`rounded-md px-1.5 py-1 font-mono text-[11px] transition-colors sm:px-2 ${
+                className={`rounded-md px-1.5 py-1 text-xs transition-colors sm:px-2 ${
                   l === lang ? "bg-bg text-fg" : "text-fg-3 hover:text-fg"
                 }`}
               >
