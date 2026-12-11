@@ -12,7 +12,7 @@ const en: Dict = {
     skills: "What I do",
     about: "About",
     contact: "Contact",
-    command: "Search",
+    menu: "Menu",
     toLight: "Switch to light theme",
     toDark: "Switch to dark theme",
     language: "Language",

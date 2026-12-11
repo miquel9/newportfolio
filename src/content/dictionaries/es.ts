@@ -25,7 +25,7 @@ const es = {
     skills: "Lo que hago",
     about: "Sobre mí",
     contact: "Contacto",
-    command: "Buscar",
+    menu: "Menú",
     toLight: "Cambiar a tema claro",
     toDark: "Cambiar a tema oscuro",
     language: "Idioma",

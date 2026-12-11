@@ -12,7 +12,7 @@ const va: Dict = {
     skills: "El que faig",
     about: "Sobre mi",
     contact: "Contacte",
-    command: "Cercar",
+    menu: "Menú",
     toLight: "Canviar a tema clar",
     toDark: "Canviar a tema fosc",
     language: "Idioma",
