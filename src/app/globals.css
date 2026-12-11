@@ -1,10 +1,6 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   Tokens. Oscuro por defecto ("obsidian"), claro opcional.
-   Neutros tintados hacia el azul; cobalto como color primario,
-   cian como secundario y ámbar como "señal" (estado en vivo).
-------------------------------------------------------------------- */
+/* Tokens. Oscuro por defecto, claro opcional. Todos los pares de texto pasan AA (4.5:1). */
 :root {
   color-scheme: dark;
   --bg: #05070b;
@@ -16,10 +12,11 @@
   --line-strong: rgb(148 170 214 / 0.24);
   --fg: #e8edf6;
   --fg-2: #a3aec4;
-  --fg-3: #6c778d;
+  --fg-3: #808ba1;
   --accent: #4b84ff;
-  --accent-strong: #2f6bff;
-  --accent-ink: #ffffff;
+  --accent-strong: #6e9bff;
+  /* El texto blanco sobre #4b84ff solo da 3.5:1; el oscuro da 5.5:1 */
+  --accent-ink: #05070b;
   --cyan: #38d9f0;
   --signal: #ffb224;
   --ok: #3ddc97;
@@ -109,14 +106,14 @@ body {
   mask: var(--logo) center / contain no-repeat;
 }
 
-/* En pantallas táctiles (sin hover) la medición del Medidor se reproduce sola */
+/* En táctil no hay hover: la medición del Medidor se reproduce sola dos veces y para */
 @keyframes reveal-scan {
   0%, 15% { clip-path: inset(0 0 100% 0); }
   45%, 85% { clip-path: inset(0 0 0% 0); }
   100% { clip-path: inset(0 0 100% 0); }
 }
 @media (hover: none) {
-  .scan-auto { animation: reveal-scan 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .scan-auto { animation: reveal-scan 6s cubic-bezier(0.65, 0, 0.35, 1) 2; }
   .hint-hover { display: none; }
 }
 

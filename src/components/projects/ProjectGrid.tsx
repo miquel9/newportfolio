@@ -121,6 +121,7 @@ function CardMedia({ id, text, t }: { id: ProjectId; text: Dict["projects"][Proj
     );
   }
 
+  // La medición dura 1,4 s a propósito: es una demo que se mira, no una transición de interfaz.
   // En la tarjeta de Kinema va la pantalla de calibración; la foto en vivo ya está en la portada.
   const m = id === "kinema" ? p.media[1] : p.media[0];
   const sizes = p.layout === "lead" ? "(min-width: 1024px) 740px, 92vw" : "(min-width: 1024px) 560px, (min-width: 768px) 45vw, 92vw";

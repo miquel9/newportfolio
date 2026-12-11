@@ -22,7 +22,7 @@ export function VisionFeed({ t, locale }: { t: Dict["feed"]; locale: string }) {
     <motion.figure
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.35, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ delay: 0.2, duration: 0.3, ease: "easeOut" }}
     >
       <div className="relative aspect-[605/455] overflow-hidden rounded-[10px] border border-line bg-black">
         <Image src="/img/kinema-vivo.jpg" alt={t.alt} fill priority sizes="(min-width: 1024px) 460px, 92vw" className="object-cover" />
@@ -34,7 +34,7 @@ export function VisionFeed({ t, locale }: { t: Dict["feed"]; locale: string }) {
             style={{ left: `${j.x}%`, top: `${j.y}%` }}
             initial={reduce ? false : { opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.9 + i * 0.07, type: "spring", stiffness: 300, damping: 18 }}
+            transition={{ delay: 0.4 + i * 0.03, duration: 0.2, ease: "easeOut" }}
           />
         ))}
       </div>

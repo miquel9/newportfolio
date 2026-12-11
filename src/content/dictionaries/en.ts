@@ -192,11 +192,10 @@ const en: Dict = {
     legend: "What would you like to talk about",
     topics: ["Software project", "AI automation", "Vision or robotics", "Internship or job"],
     nameLabel: "Your name",
-    namePh: "What should I call you",
+    namePh: "Laura Smith",
     msgLabel: "Message",
-    msgPh: "What you need and by when",
     help: "Your email app will open with the message already written.",
-    error: "Tell me a bit more, a couple of sentences is enough.",
+    error: "The message is too short. Write at least a couple of sentences.",
     send: "Open in my email app",
   },
   cmd: {

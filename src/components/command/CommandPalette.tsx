@@ -181,7 +181,7 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
               initial={{ opacity: 0, scale: 0.97, y: -8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: -4 }}
-              transition={{ type: "spring", stiffness: 500, damping: 36 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
               className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-surface-solid shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)]"
             >
               <div className="flex items-center gap-3 border-b border-line px-4">
@@ -199,9 +199,9 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
                   aria-controls="cmd-list"
                   aria-activedescendant={filtered[active] ? `cmd-${filtered[active].id}` : undefined}
                   aria-autocomplete="list"
-                  className="h-14 w-full bg-transparent text-[15px] text-fg placeholder:text-fg-3 focus:outline-none"
+                  className="h-14 w-full bg-transparent text-base text-fg placeholder:text-fg-3 focus:outline-none"
                 />
-                <kbd className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] text-fg-3">esc</kbd>
+                <kbd className="rounded-md border border-line px-1.5 py-0.5 font-mono text-xs text-fg-3">esc</kbd>
               </div>
 
               <ul ref={list} id="cmd-list" role="listbox" aria-label={t.title} className="max-h-[min(420px,55vh)] overflow-y-auto overscroll-contain p-2">
@@ -213,7 +213,7 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
                   const isActive = i === active;
                   return (
                     <li key={it.id} role="presentation">
-                      {header ? <p className="px-3 pb-1.5 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-fg-3">{header}</p> : null}
+                      {header ? <p className="px-3 pb-1.5 pt-3 text-xs text-fg-3">{header}</p> : null}
                       <div
                         id={`cmd-${it.id}`}
                         role="option"
@@ -223,10 +223,10 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
                         onClick={() => it.run()}
                         className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${isActive ? "text-fg" : "text-fg-2"}`}
                       >
-                        {isActive ? <motion.span layoutId="cmd-active" className="absolute inset-0 rounded-lg border border-line bg-surface-2" transition={{ type: "spring", stiffness: 600, damping: 40 }} /> : null}
+                        {isActive ? <motion.span layoutId="cmd-active" className="absolute inset-0 rounded-lg border border-line bg-surface-2" transition={{ duration: 0.15, ease: "easeOut" }} /> : null}
                         <Icon className={`relative size-4 shrink-0 ${isActive ? "text-accent" : "text-fg-3"}`} aria-hidden />
                         <span className="relative truncate">{it.label}</span>
-                        {it.meta ? <span className="relative ml-auto truncate pl-4 font-mono text-[11px] text-fg-3">{it.meta}</span> : null}
+                        {it.meta ? <span className="relative ml-auto truncate pl-4 text-xs text-fg-3">{it.meta}</span> : null}
                         {isActive ? <CornerDownLeft className="relative size-3.5 shrink-0 text-fg-3" aria-hidden /> : null}
                       </div>
                     </li>
@@ -234,7 +234,7 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
                 })}
               </ul>
 
-              <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 font-mono text-[10px] text-fg-3">
+              <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-xs text-fg-3">
                 <span className="flex items-center gap-1.5">
                   <kbd className="rounded border border-line px-1">↑</kbd>
                   <kbd className="rounded border border-line px-1">↓</kbd>

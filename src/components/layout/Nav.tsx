@@ -6,6 +6,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useUI } from "@/components/providers/UIProvider";
 import { homeHref, langLabel, langs, type Dict, type Lang } from "@/lib/i18n";
 import { sectionIds, useActiveSection } from "@/lib/useActiveSection";
+import { Tip } from "@/components/ui/Tip";
 
 type Props = { lang: Lang; t: Dict["nav"] };
 
@@ -32,21 +33,21 @@ export function Nav({ lang, t }: Props) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b ${
-        open ? "border-line bg-bg" : scrolled ? "border-line bg-bg/85 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-bg" : "border-transparent"
+        open || scrolled ? "border-line bg-bg" : "border-transparent"
       }`}
     >
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center px-5">
-        <a href="#inicio" className="text-[15px] font-semibold tracking-tight text-fg">
+        <a href="#inicio" className="py-3 font-semibold tracking-tight text-fg">
           Miquel Navarrete
         </a>
 
-        <ul className="ml-auto hidden items-center gap-7 md:flex">
+        <ul className="ml-auto hidden items-center gap-6 md:flex">
           {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
-                className={`text-sm transition-colors ${active === l.id ? "text-fg" : "text-fg-2 hover:text-fg"}`}
+                className={`block py-3 text-sm transition-colors ${active === l.id ? "text-fg" : "text-fg-2 hover:text-fg"}`}
               >
                 {l.label}
               </a>
@@ -54,8 +55,8 @@ export function Nav({ lang, t }: Props) {
           ))}
         </ul>
 
-        <div className="ml-auto flex items-center gap-4 md:ml-8 md:border-l md:border-line md:pl-6">
-          <div role="group" aria-label={t.language} className="flex items-center gap-2.5 text-xs">
+        <div className="ml-auto flex items-center gap-2 md:ml-6 md:border-l md:border-line md:pl-4">
+          <div role="group" aria-label={t.language} className="flex items-center text-xs">
             {langs.map((l) => (
               <Link
                 key={l}
@@ -64,21 +65,23 @@ export function Nav({ lang, t }: Props) {
                 lang={l}
                 aria-current={l === lang ? "true" : undefined}
                 title={langLabel[l].name}
-                className={`transition-colors ${l === lang ? "font-medium text-fg" : "text-fg-3 hover:text-fg"}`}
+                className={`grid h-11 min-w-8 place-items-center transition-colors ${l === lang ? "font-medium text-fg" : "text-fg-3 hover:text-fg"}`}
               >
                 {langLabel[l].code}
               </Link>
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? t.toLight : t.toDark}
-            className="grid size-8 place-items-center rounded-md text-fg-2 transition-colors hover:text-fg"
-          >
-            {theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
-          </button>
+          <Tip label={theme === "dark" ? t.toLight : t.toDark} align="end">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? t.toLight : t.toDark}
+              className="grid size-11 place-items-center rounded-md text-fg-2 transition-colors hover:text-fg"
+            >
+              {theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
+            </button>
+          </Tip>
 
           <button
             type="button"
@@ -86,7 +89,7 @@ export function Nav({ lang, t }: Props) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={t.menu}
-            className="-mr-1.5 grid size-8 place-items-center rounded-md text-fg md:hidden"
+            className="-mr-3 grid size-11 place-items-center rounded-md text-fg md:hidden"
           >
             {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
           </button>

@@ -10,14 +10,14 @@ export function Footer({ t }: { t: Dict["footer"] }) {
       <p>
         © {BUILD_YEAR} {site.fullName}
       </p>
-      <nav className="flex gap-5">
-        <a href={site.github} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-fg">
+      <nav className="-my-3 flex gap-5">
+        <a href={site.github} target="_blank" rel="noopener noreferrer" className="py-3 transition-colors hover:text-fg">
           GitHub
         </a>
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-fg">
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="py-3 transition-colors hover:text-fg">
           LinkedIn
         </a>
-        <a href="#inicio" className="transition-colors hover:text-fg">
+        <a href="#inicio" className="py-3 transition-colors hover:text-fg">
           {t.top}
         </a>
       </nav>

@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Trophy, X } from "lucide-react";
 import { projectIds, projects, type ProjectId } from "@/content/site";
 import type { Dict } from "@/lib/i18n";
 import { useUI } from "@/components/providers/UIProvider";
+import { Tip } from "@/components/ui/Tip";
 
 type Props = { t: Dict["work"]; texts: Dict["projects"] };
 
@@ -77,7 +78,7 @@ export function ProjectSheet({ t, texts }: Props) {
             initial={reduce ? { opacity: 0 } : { x: 0, y: "100%" }}
             animate={reduce ? { opacity: 1 } : { x: 0, y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "100%" }}
-            transition={{ type: "spring", stiffness: 260, damping: 32 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <SheetBody key={project} id={project} t={t} text={texts[project]} onClose={closeProject} onPrev={() => go(-1)} onNext={() => go(1)} nextTitle={texts[projectIds[(idx + 1) % projectIds.length]].title} />
           </motion.div>
@@ -117,15 +118,19 @@ function SheetBody({
       <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 text-sm text-fg-3">
         <span className="truncate">{text.status}</span>
         <div className="flex items-center gap-1">
-          <button type="button" onClick={onPrev} aria-label={t.prev} className="grid size-8 place-items-center rounded-lg text-fg-2 hover:bg-surface-2 hover:text-fg">
-            <ArrowLeft className="size-4" aria-hidden />
-          </button>
-          <button type="button" onClick={onNext} aria-label={t.next} className="grid size-8 place-items-center rounded-lg text-fg-2 hover:bg-surface-2 hover:text-fg">
-            <ArrowRight className="size-4" aria-hidden />
-          </button>
-          <button type="button" onClick={onClose} aria-label={t.close} className="ml-1 flex h-8 items-center gap-1.5 rounded-lg border border-line px-2 text-fg-2 hover:border-line-strong hover:text-fg">
+          <Tip label={t.prev}>
+            <button type="button" onClick={onPrev} aria-label={t.prev} className="grid size-11 place-items-center rounded-lg text-fg-2 hover:bg-surface-2 hover:text-fg">
+              <ArrowLeft className="size-4" aria-hidden />
+            </button>
+          </Tip>
+          <Tip label={t.next}>
+            <button type="button" onClick={onNext} aria-label={t.next} className="grid size-11 place-items-center rounded-lg text-fg-2 hover:bg-surface-2 hover:text-fg">
+              <ArrowRight className="size-4" aria-hidden />
+            </button>
+          </Tip>
+          <button type="button" onClick={onClose} aria-label={t.close} className="ml-1 flex h-11 items-center gap-1.5 rounded-lg border border-line px-2 text-fg-2 hover:border-line-strong hover:text-fg">
             <X className="size-3.5" aria-hidden />
-            <kbd className="font-mono text-[11px]">esc</kbd>
+            <kbd className="font-mono text-xs">esc</kbd>
           </button>
         </div>
       </header>
@@ -148,7 +153,7 @@ function SheetBody({
           <div className="overflow-hidden rounded-xl border border-line bg-bg-2">
             <div className="relative w-full" style={{ aspectRatio: `${media.w} / ${media.h}`, maxHeight: "58vh" }}>
               <AnimatePresence mode="popLayout" initial={false}>
-                <motion.div key={src} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+                <motion.div key={src} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
                   <Image src={src} alt={text.media[media.key]?.alt ?? ""} fill sizes="(min-width: 768px) 660px, 100vw" className="object-contain" />
                 </motion.div>
               </AnimatePresence>
@@ -164,7 +169,7 @@ function SheetBody({
                         id={`${tabsId}-${i}`}
                         aria-selected={tab === i}
                         onClick={() => setTab(i)}
-                        className={`relative rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${tab === i ? "text-fg" : "text-fg-3 hover:text-fg-2"}`}
+                        className={`relative min-h-11 rounded-md px-3 text-sm transition-colors ${tab === i ? "text-fg" : "text-fg-3 hover:text-fg-2"}`}
                       >
                         {tab === i ? <motion.span layoutId={`${tabsId}-pill`} className="absolute inset-0 rounded-md bg-surface-2" /> : null}
                         <span className="relative">{text.media[m.key]?.label}</span>
@@ -175,7 +180,7 @@ function SheetBody({
                   <span />
                 )}
                 {hasDark && media.srcDark ? (
-                  <div role="group" aria-label={t.appTheme} className="flex rounded-md border border-line p-0.5 text-[13px]">
+                  <div role="group" aria-label={t.appTheme} className="flex rounded-md border border-line p-0.5 text-sm">
                     {[
                       { v: false, l: t.light },
                       { v: true, l: t.dark },
@@ -185,7 +190,7 @@ function SheetBody({
                         type="button"
                         aria-pressed={dark === o.v}
                         onClick={() => setDark(o.v)}
-                        className={`rounded px-2 py-1 ${dark === o.v ? "bg-surface-2 text-fg" : "text-fg-3 hover:text-fg-2"}`}
+                        className={`min-h-10 rounded px-3 ${dark === o.v ? "bg-surface-2 text-fg" : "text-fg-3 hover:text-fg-2"}`}
                       >
                         {o.l}
                       </button>

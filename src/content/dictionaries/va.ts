@@ -192,11 +192,10 @@ const va: Dict = {
     legend: "De què vols parlar",
     topics: ["Projecte de programari", "Automatització amb IA", "Visió o robòtica", "Pràctiques o treball"],
     nameLabel: "El teu nom",
-    namePh: "Com et diuen",
+    namePh: "Laura Garcia",
     msgLabel: "Missatge",
-    msgPh: "Què necessites i per a quan",
     help: "S'obrirà la teua aplicació de correu amb el missatge escrit.",
-    error: "Conta'm una mica més, amb un parell de frases n'hi ha prou.",
+    error: "El missatge és massa curt. Escriu almenys un parell de frases.",
     send: "Obrir al meu correu",
   },
   cmd: {

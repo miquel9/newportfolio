@@ -205,11 +205,10 @@ const es = {
     legend: "Sobre qué quieres hablar",
     topics: ["Proyecto de software", "Automatización con IA", "Visión o robótica", "Prácticas o trabajo"],
     nameLabel: "Tu nombre",
-    namePh: "Cómo te llamas",
+    namePh: "Laura García",
     msgLabel: "Mensaje",
-    msgPh: "Qué necesitas y para cuándo",
     help: "Se abrirá tu aplicación de correo con el mensaje escrito.",
-    error: "Cuéntame un poco más, con un par de frases basta.",
+    error: "El mensaje es demasiado corto. Escribe al menos un par de frases.",
     send: "Abrir en mi correo",
   },
   cmd: {

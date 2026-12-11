@@ -1,5 +1,7 @@
 "use client";
 
+import { MotionConfig } from "motion/react";
+
 import { createContext, use, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { ProjectId } from "@/content/site";
 
@@ -68,7 +70,12 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
     [theme, toggleTheme, paletteOpen, project, openProject, closeProject],
   );
 
-  return <UIContext value={value}>{children}</UIContext>;
+  // reducedMotion="user": todas las animaciones de Motion pasan a instantáneas si el sistema lo pide
+  return (
+    <MotionConfig reducedMotion="user">
+      <UIContext value={value}>{children}</UIContext>
+    </MotionConfig>
+  );
 }
 
 export function useUI() {

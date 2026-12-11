@@ -16,7 +16,15 @@ export function useActiveSection(ids: readonly string[]) {
       { rootMargin: "-45% 0px -50% 0px" },
     );
     els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    // La última sección es corta y nunca llega a la franja central: al tocar fondo, se marca ella.
+    const onScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) setActive(els[els.length - 1].id);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      obs.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [ids]);
 
   return active;
