@@ -108,12 +108,12 @@ export function VisionFeed({ t }: { t: Dict["feed"] }) {
           <motion.div
             aria-hidden
             className="brackets absolute"
-            style={{ left: "6%", top: "40%", width: "84%", height: "60%", ["--c" as string]: "var(--signal)", ["--b" as string]: "18px" }}
+            style={{ left: "6%", top: "40%", width: "84%", height: "60%", ["--c" as string]: "#ffb224", ["--b" as string]: "18px" }}
             initial={{ opacity: 0, scale: 1.08 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.6, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="absolute -top-6 left-0 rounded-sm bg-signal px-1.5 py-0.5 font-mono text-[10px] font-semibold text-black">
+            <span className="absolute -top-6 left-0 rounded-sm bg-[#ffb224] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-black">
               person 0.97
             </span>
           </motion.div>

@@ -140,7 +140,7 @@ export function PointField() {
       const sigma2 = (Math.min(w, h) * 0.16) ** 2;
       const [ar, ag, ab] = colors.a;
       const [br, bg, bb] = colors.b;
-      const baseAlpha = colors.light ? 0.75 : 1;
+      const baseAlpha = colors.light ? 0.95 : 1;
       const travelWrap = ((travel % (DEPTH / rows)) + DEPTH / rows) % (DEPTH / rows);
       const rowOffset = Math.floor(travel / (DEPTH / rows));
 
