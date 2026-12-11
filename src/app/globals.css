@@ -116,10 +116,11 @@ body {
   color: var(--fg);
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 6px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
 .font-mono {
@@ -207,6 +208,17 @@ body {
   background-color: currentColor;
   -webkit-mask: var(--logo) center / contain no-repeat;
   mask: var(--logo) center / contain no-repeat;
+}
+
+/* En pantallas táctiles (sin hover) la medición del Medidor se reproduce sola */
+@keyframes reveal-scan {
+  0%, 15% { clip-path: inset(0 0 100% 0); }
+  45%, 85% { clip-path: inset(0 0 0% 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+@media (hover: none) {
+  .scan-auto { animation: reveal-scan 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .hint-hover { display: none; }
 }
 
 .text-balance { text-wrap: balance; }

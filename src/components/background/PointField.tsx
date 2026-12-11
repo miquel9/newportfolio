@@ -136,7 +136,7 @@ export function PointField() {
       const camH = 1.35;
       const f = Math.max(w, h) * 0.62;
       const cx = w / 2;
-      const spanX = 7.5;
+      const spanX = w < 768 ? 4.2 : 7.5;
       const sigma2 = (Math.min(w, h) * 0.16) ** 2;
       const [ar, ag, ab] = colors.a;
       const [br, bg, bb] = colors.b;

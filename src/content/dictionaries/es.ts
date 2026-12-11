@@ -12,6 +12,8 @@ export type ProjectText = {
   media: Record<string, MediaText>;
 };
 
+const defineProjects = (p: Record<ProjectId, ProjectText>) => p;
+
 const es = {
   meta: {
     title: "Miquel Navarrete · Visión por computador, IA y software a medida",
@@ -65,7 +67,7 @@ const es = {
     prev: "Anterior",
     next: "Siguiente",
   },
-  projects: {
+  projects: defineProjects({
     kinema: {
       title: "Kinema Nexus",
       status: "DAIDALONIC · en desarrollo, en equipo",
@@ -171,7 +173,7 @@ const es = {
         flow: { label: "Flujo", alt: "Diagrama del flujo de n8n con nodos RSS, filtrado, Gemini y Telegram" },
       },
     },
-  } satisfies Record<ProjectId, ProjectText>,
+  }),
   pipeline: {
     eyebrow: "Qué hago",
     heading: "De la cámara a la acción",

@@ -68,11 +68,11 @@ export function Hero({ t }: { t: Pick<Dict, "hero" | "feed"> }) {
         <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line font-mono text-[11px] sm:grid-cols-4">
           {[
             { k: "loc", v: site.location },
-            { k: "coords", v: site.coords },
+            { k: "coords", v: site.coords, wide: true },
             { k: "VLC", v: <LocalTime /> },
-            { k: "uplink", v: "github.com/" + site.handle },
+            { k: "uplink", v: "github.com/" + site.handle, wide: true },
           ].map((row) => (
-            <div key={row.k} className="flex items-center justify-between gap-3 bg-surface-solid/70 px-4 py-3">
+            <div key={row.k} className={`${row.wide ? "hidden sm:flex" : "flex"} items-center justify-between gap-3 bg-surface-solid/70 px-4 py-3`}>
               <dt className="uppercase tracking-wider text-fg-3">{row.k}</dt>
               <dd className="truncate text-fg-2">{row.v}</dd>
             </div>
