@@ -10,7 +10,7 @@ o está aquí porque "las webs así lo llevan"? Si es lo segundo, fuera.
 
 ## Diseño y UI
 
-- Un solo momento memorable por pantalla. En la home es el fondo de puntos; todo lo
+- Un solo momento memorable por pantalla. En la home son las partículas del inicio (nombre y proyectos), con el fondo de puntos detrás; todo lo
   demás va callado.
 - Nada de gradientes de relleno (morado/azul neón, halos de color detrás de cada bloque)
   ni sombras grandes y difusas. Se separan las cosas con espacio y, si hace falta,

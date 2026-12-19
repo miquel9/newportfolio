@@ -24,11 +24,10 @@ const va: Dict = {
     primary: "Escriu-me",
     secondary: "Veure projectes",
   },
-  feed: {
-    alt: "Un operador amb els braços alçats; la càmera marca muscles, colzes i canells i mostra els angles 73,1 i 80,9 graus",
-    caption: "Una prova de Kinema Nexus. YOLO Pose marca muscles, colzes i canells, i amb eixos punts calcule l'angle que rep el robot.",
-    elbowL: "Colze esquerre",
-    elbowR: "Colze dret",
+  morph: {
+    label: "El meu nom i els meus projectes dibuixats amb partícules",
+    student: "Estudiant d'Enginyeria Informàtica",
+    software: "Aplicacions a mida",
   },
   work: {
     heading: "Projectes",

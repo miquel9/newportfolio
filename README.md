@@ -7,8 +7,9 @@ Toda la web se prerenderiza como estática y se despliega en Vercel sin configur
 
 ## Dirección visual
 
-Lo único llamativo es el fondo: un terreno de puntos estilo LiDAR en canvas que avanza con el
-scroll y reacciona al cursor. Todo lo demás va callado: Geist para el texto, JetBrains Mono solo
+Hay dos cosas que se mueven. En el inicio, unas partículas (Three.js, cargado bajo demanda) forman
+mi nombre y luego la silueta de cada proyecto; al pulsar se abre su ficha. Detrás, un terreno de
+puntos estilo LiDAR en canvas que avanza con el scroll y reacciona al cursor. Todo lo demás va callado: Geist para el texto, JetBrains Mono solo
 para datos técnicos reales y cobalto como único color de acento. Las reglas de diseño, texto y
 código están en [`.claude/skills/human-craft/SKILL.md`](.claude/skills/human-craft/SKILL.md).
 

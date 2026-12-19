@@ -37,11 +37,10 @@ const es = {
     primary: "Escríbeme",
     secondary: "Ver proyectos",
   },
-  feed: {
-    alt: "Un operador con los brazos levantados; la cámara marca hombros, codos y muñecas y muestra los ángulos 73,1 y 80,9 grados",
-    caption: "Una prueba de Kinema Nexus. YOLO Pose marca hombros, codos y muñecas, y con esos puntos calculo el ángulo que recibe el robot.",
-    elbowL: "Codo izquierdo",
-    elbowR: "Codo derecho",
+  morph: {
+    label: "Mi nombre y mis proyectos dibujados con partículas",
+    student: "Estudiante de Ingeniería Informática",
+    software: "Aplicaciones a medida",
   },
   work: {
     heading: "Proyectos",

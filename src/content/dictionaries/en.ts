@@ -24,11 +24,10 @@ const en: Dict = {
     primary: "Email me",
     secondary: "See projects",
   },
-  feed: {
-    alt: "An operator with raised arms; the camera marks shoulders, elbows and wrists and shows the angles 73.1 and 80.9 degrees",
-    caption: "A Kinema Nexus test. YOLO Pose marks shoulders, elbows and wrists, and I use those points to work out the angle the robot receives.",
-    elbowL: "Left elbow",
-    elbowR: "Right elbow",
+  morph: {
+    label: "My name and my projects drawn with particles",
+    student: "Computer Engineering student",
+    software: "Custom software",
   },
   work: {
     heading: "Projects",
