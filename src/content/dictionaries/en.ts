@@ -19,8 +19,8 @@ const en: Dict = {
   },
   hero: {
     intro: "I'm Miquel, a Computer Engineering student at UPV in Valencia.",
-    lines: ["I make", "machines see", "and move."],
-    sub: "Right now I'm working on Kinema Nexus, a robotic arm that copies a person's movements through a camera. I also build AI automations and the odd tool for small businesses, like the one an aluminium joinery shop uses for its quotes.",
+    lines: ["Robotics,", "computer vision", "and web apps."],
+    sub: "At university I cover programming, networks, operating systems and databases; outside class I focus on computer vision and robotics. Right now I'm at DAIDALONIC building the vision side of Kinema Nexus: a system that follows a person's movements with a camera and turns them into joint angles for a UR5 robotic arm.",
     primary: "Email me",
     secondary: "See projects",
   },

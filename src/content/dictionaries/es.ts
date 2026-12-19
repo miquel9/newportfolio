@@ -32,8 +32,8 @@ const es = {
   },
   hero: {
     intro: "Soy Miquel, estudiante de Ingeniería Informática en la UPV.",
-    lines: ["Hago que las", "máquinas vean", "y se muevan."],
-    sub: "Ahora estoy con Kinema Nexus, un brazo robótico que copia los movimientos de una persona a través de una cámara. También hago automatizaciones con IA y alguna herramienta para negocios, como la que usa una carpintería de aluminio para sus presupuestos.",
+    lines: ["Robótica, visión", "artificial y", "desarrollo web."],
+    sub: "En la carrera veo programación, redes, sistemas operativos y bases de datos; fuera de clase me centro en visión por computador y robótica. Ahora estoy en DAIDALONIC desarrollando la parte de visión de Kinema Nexus: el sistema que sigue los movimientos de una persona con una cámara y los convierte en ángulos para un brazo robótico UR5.",
     primary: "Escríbeme",
     secondary: "Ver proyectos",
   },

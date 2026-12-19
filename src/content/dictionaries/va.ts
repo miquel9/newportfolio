@@ -19,8 +19,8 @@ const va: Dict = {
   },
   hero: {
     intro: "Soc Miquel, estudiant d'Enginyeria Informàtica a la UPV.",
-    lines: ["Faig que les", "màquines vegen", "i es moguen."],
-    sub: "Ara estic amb Kinema Nexus, un braç robòtic que copia els moviments d'una persona a través d'una càmera. També faig automatitzacions amb IA i alguna eina per a negocis, com la que fa servir una fusteria d'alumini per als pressupostos.",
+    lines: ["Robòtica, visió", "artificial i", "apps web."],
+    sub: "A la carrera veig programació, xarxes, sistemes operatius i bases de dades; fora de classe em centre en visió per computador i robòtica. Ara estic a DAIDALONIC desenvolupant la part de visió de Kinema Nexus: el sistema que segueix els moviments d'una persona amb una càmera i els convertix en angles per a un braç robòtic UR5.",
     primary: "Escriu-me",
     secondary: "Veure projectes",
   },
