@@ -9,7 +9,8 @@ type Theme = "dark" | "light";
 
 type UIState = {
   theme: Theme;
-  toggleTheme: () => void;
+  /** origin: el elemento desde el que se abre el círculo con el tema nuevo */
+  toggleTheme: (origin?: Element) => void;
   paletteOpen: boolean;
   setPaletteOpen: (open: boolean | ((v: boolean) => boolean)) => void;
   project: ProjectId | null;
@@ -32,7 +33,7 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [project, setProject] = useState<ProjectId | null>(null);
 
-  const toggleTheme = useCallback(() => {
+  const toggleTheme = useCallback((origin?: Element) => {
     const next: Theme = getTheme() === "light" ? "dark" : "light";
     const apply = () => {
       document.documentElement.dataset.theme = next;
@@ -40,11 +41,26 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
         localStorage.setItem("theme", next);
       } catch {}
     };
-    // Transición suave entre temas cuando el navegador lo permite
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      doc.startViewTransition(apply);
-    } else apply();
+    const root = document.documentElement;
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply();
+      return;
+    }
+    const box = origin?.getBoundingClientRect();
+    const x = box ? box.left + box.width / 2 : window.innerWidth / 2;
+    const y = box ? box.top + box.height / 2 : 0;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.dataset.themeSwitch = "";
+    const transition = document.startViewTransition(apply);
+    transition.ready
+      .then(() =>
+        root.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 450, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
+        ),
+      )
+      .catch(() => {});
+    transition.finished.finally(() => delete root.dataset.themeSwitch);
   }, []);
 
   const openProject = useCallback((id: ProjectId) => {
@@ -52,6 +68,13 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
     setProject(id);
   }, []);
   const closeProject = useCallback(() => setProject(null), []);
+
+  useEffect(() => {
+    const onLoad = () => (document.documentElement.dataset.loaded = "");
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
 
   // Atajo global ⌘K / Ctrl+K
   useEffect(() => {

@@ -5,7 +5,6 @@ import { Trophy } from "lucide-react";
 import { projects, type ProjectId } from "@/content/site";
 import type { Dict } from "@/lib/i18n";
 import { useUI } from "@/components/providers/UIProvider";
-import { ArmDemo } from "./ArmDemo";
 import { ProjectSheet } from "./ProjectSheet";
 
 type Props = { t: Dict["work"]; texts: Dict["projects"] };
@@ -20,24 +19,17 @@ export function ProjectGrid({ t, texts }: Props) {
 
   return (
     <>
-      <article>
-        <div className="grid gap-x-4 gap-y-6 md:grid-cols-2">
-          <div className="relative aspect-[4/3]">
-            <Image src={live.src} alt={texts.kinema.media.live.alt} fill sizes="(min-width: 768px) 560px, 92vw" className="object-cover" />
-          </div>
-          <ArmDemo label={t.armAlt} hint={t.armHint} />
+      <article className="grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-end">
+        <div className="reveal relative aspect-[4/3]">
+          <Image src={live.src} alt={texts.kinema.media.live.alt} fill sizes="(min-width: 768px) 620px, 92vw" className="object-cover" />
         </div>
-        <div className="mt-8 grid gap-x-12 gap-y-4 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div>
-            <h3 className="text-[clamp(2rem,4vw,2.75rem)] leading-[1.1]">{texts.kinema.title}</h3>
-            <p className="mt-2 text-fg-3">{texts.kinema.status}</p>
-          </div>
-          <div>
-            <p className="max-w-[60ch] text-pretty text-lg leading-relaxed text-fg-2">{texts.kinema.summary}</p>
-            <button type="button" onClick={() => openProject("kinema")} aria-haspopup="dialog" className="link mt-3">
-              {t.more}
-            </button>
-          </div>
+        <div>
+          <h3 className="text-[clamp(2rem,4vw,2.75rem)] leading-[1.1]">{texts.kinema.title}</h3>
+          <p className="mt-2 text-fg-3">{texts.kinema.status}</p>
+          <p className="mt-5 text-pretty text-lg leading-relaxed text-fg-2">{texts.kinema.summary}</p>
+          <button type="button" onClick={() => openProject("kinema")} aria-haspopup="dialog" className="link mt-3">
+            {t.more}
+          </button>
         </div>
       </article>
 
@@ -47,13 +39,13 @@ export function ProjectGrid({ t, texts }: Props) {
         </ProjectButton>
         <div className="space-y-14">
           <ProjectButton id="running" text={texts.running} onOpen={openProject}>
-            <span className="relative block aspect-[1280/686] overflow-hidden">
+            <span className="reveal relative block aspect-[1280/686] overflow-hidden">
               <Image src={summary.srcDark!} alt={texts.running.media.summary.alt} fill sizes={sideSizes} className="object-cover [[data-theme=light]_&]:hidden" />
               <Image src={summary.src} alt={texts.running.media.summary.alt} fill sizes={sideSizes} className="hidden object-cover [[data-theme=light]_&]:block" />
             </span>
           </ProjectButton>
           <ProjectButton id="arcade" text={texts.arcade} onOpen={openProject}>
-            <span className="relative block aspect-[754/336] overflow-hidden">
+            <span className="reveal relative block aspect-[754/336] overflow-hidden">
               <Image src="/img/arcade/mesa.jpg" alt="" fill sizes={sideSizes} className="object-cover" />
             </span>
           </ProjectButton>
@@ -74,7 +66,7 @@ export function ProjectGrid({ t, texts }: Props) {
                 aria-haspopup="dialog"
                 className="group grid w-full grid-cols-[96px_minmax(0,1fr)] gap-5 py-5 text-left sm:grid-cols-[148px_minmax(0,1fr)]"
               >
-                <span className="relative aspect-[16/10] self-start overflow-hidden bg-bg-2">
+                <span className="reveal relative aspect-[16/10] self-start overflow-hidden bg-bg-2">
                   <Image src={projects[id].media[0].src} alt="" fill sizes="148px" className="object-cover object-left-top" />
                 </span>
                 <span>
@@ -125,7 +117,7 @@ function Measure({ t, text }: { t: Dict["work"]; text: Dict["projects"][ProjectI
   const sizes = "(min-width: 768px) 450px, 92vw";
   // La medición dura 1,4 s a propósito: es una demo que se mira, no una transición de interfaz
   return (
-    <span className="relative block aspect-[601/800] overflow-hidden">
+    <span className="reveal relative block aspect-[601/800] overflow-hidden">
       <Image src={raw.src} alt={text.media.raw.alt} fill sizes={sizes} className="object-cover" />
       <span className="scan-auto absolute inset-0 [clip-path:inset(0_0_100%_0)] transition-[clip-path] duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:[clip-path:inset(0_0_0%_0)] group-focus-visible:[clip-path:inset(0_0_0%_0)]">
         <Image src={annotated.src} alt={text.media.annotated.alt} fill sizes={sizes} className="object-cover" />

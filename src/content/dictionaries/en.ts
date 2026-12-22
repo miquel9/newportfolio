@@ -35,8 +35,6 @@ const en: Dict = {
     moreHeading: "Other projects",
     moreSub: "Smaller ones: a university assignment and two that get used every day.",
     more: "How it works",
-    armHint: "A drawing with two joints: move the cursor or tap and it follows you. Like the real robot, it never goes through the table.",
-    armAlt: "Drawing of a robot arm on a table, with its shoulder and elbow angles",
     close: "Close",
     stack: "Built with",
     screens: "Screens",

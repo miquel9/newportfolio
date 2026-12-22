@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { motion } from "motion/react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useUI } from "@/components/providers/UIProvider";
 import { homeHref, langLabel, langs, type Dict, type Lang } from "@/lib/i18n";
@@ -47,9 +47,12 @@ export function Nav({ lang, t }: Props) {
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
-                className={`block py-3 text-sm transition-colors ${active === l.id ? "text-fg" : "text-fg-2 hover:text-fg"}`}
+                className={`relative block py-3 text-sm transition-colors ${active === l.id ? "text-fg" : "text-fg-2 hover:text-fg"}`}
               >
                 {l.label}
+                {active === l.id ? (
+                  <motion.span layoutId="nav-active" aria-hidden className="absolute inset-x-0 bottom-2 h-0.5 bg-accent" transition={{ duration: 0.3, ease: "easeOut" }} />
+                ) : null}
               </a>
             </li>
           ))}
@@ -58,9 +61,11 @@ export function Nav({ lang, t }: Props) {
         <div className="ml-auto flex items-center gap-2 md:ml-6 md:border-l md:border-line md:pl-4">
           <div role="group" aria-label={t.language} className="flex items-center text-xs">
             {langs.map((l) => (
-              <Link
+              // <a> y no <Link>: cambiar de idioma rehace el <html> entero y, sin carga completa,
+              // se perdía el tema elegido. El ancla deja al visitante en la misma sección.
+              <a
                 key={l}
-                href={homeHref(l)}
+                href={`${homeHref(l)}${active === "inicio" ? "" : `#${active}`}`}
                 hrefLang={l}
                 lang={l}
                 aria-current={l === lang ? "true" : undefined}
@@ -68,14 +73,14 @@ export function Nav({ lang, t }: Props) {
                 className={`grid h-11 min-w-8 place-items-center transition-colors ${l === lang ? "font-medium text-fg" : "text-fg-3 hover:text-fg"}`}
               >
                 {langLabel[l].code}
-              </Link>
+              </a>
             ))}
           </div>
 
           <Tip label={theme === "dark" ? t.toLight : t.toDark} align="end">
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={(e) => toggleTheme(e.currentTarget)}
               aria-label={theme === "dark" ? t.toLight : t.toDark}
               className="grid size-11 place-items-center rounded-md text-fg-2 transition-colors hover:text-fg"
             >
@@ -97,7 +102,7 @@ export function Nav({ lang, t }: Props) {
       </nav>
 
       {open ? (
-        <ul id="mobile-menu" className="mx-auto max-w-6xl px-5 pb-5 md:hidden">
+        <ul id="mobile-menu" className="mx-auto max-w-6xl px-5 pb-5 transition-[opacity,translate] duration-200 starting:-translate-y-2 starting:opacity-0 md:hidden">
           {links.map((l) => (
             <li key={l.id} className="border-t border-line first:border-t-0">
               <a href={`#${l.id}`} onClick={() => setOpen(false)} className="block py-3 text-lg text-fg">

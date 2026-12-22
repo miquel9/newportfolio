@@ -76,9 +76,11 @@
 
 html {
   background: var(--bg);
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
+
+/* UIProvider lo activa tras la carga: al llegar con ancla se va directo a la sección */
+html[data-loaded] { scroll-behavior: smooth; }
 
 /* El fondo vive en <html>; el body queda transparente para no tapar las capas con z-index negativo. */
 body {
@@ -150,12 +152,6 @@ body {
   }
 }
 
-.logo-mask {
-  background-color: currentColor;
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
-}
-
 /* En táctil no hay hover: la medición del Medidor se reproduce sola dos veces y para */
 @keyframes reveal-scan {
   0%, 15% { clip-path: inset(0 0 100% 0); }
@@ -167,11 +163,42 @@ body {
   .hint-hover { display: none; }
 }
 
+/* Las fotos se descubren de izquierda a derecha al entrar en pantalla. Va ligado al scroll y sin
+   JavaScript: donde el navegador no lo soporta, simplemente están ahí. */
+@keyframes reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+}
+
+/* Cambio de idioma: fundido entre las dos páginas */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* Cambio de tema: el nuevo se abre en círculo desde el botón, sin el fundido por defecto */
+[data-theme-switch]::view-transition-old(root),
+[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 .text-balance { text-wrap: balance; }
 .text-pretty { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+  html[data-loaded] { scroll-behavior: auto; }
   *,
   *::before,
   *::after {

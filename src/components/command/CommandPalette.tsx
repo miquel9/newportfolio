@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -42,7 +41,6 @@ const normalize = (s: string) =>
 
 export function CommandPalette({ lang, t, nav, titles }: Props) {
   const { paletteOpen, setPaletteOpen, openProject, toggleTheme } = useUI();
-  const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
@@ -112,7 +110,7 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
           icon: Globe,
           run: () => {
             close();
-            router.push(homeHref(l));
+            window.location.assign(homeHref(l));
           },
         })),
       { id: "mail", group: "links", label: t.write, meta: site.email, icon: Mail, run: () => (window.location.href = `mailto:${site.email}`) },

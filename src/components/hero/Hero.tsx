@@ -1,4 +1,5 @@
 import { htmlLang, type Dict, type Lang } from "@/lib/i18n";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { HeroHeadline } from "./HeroHeadline";
 import { ParticleName, type MorphItem } from "./ParticleName";
 
@@ -32,6 +33,7 @@ export function Hero({ t, lang }: { t: Pick<Dict, "hero" | "morph" | "projects">
             {h.secondary}
           </a>
         </div>
+        <SocialLinks className="mt-4" />
       </div>
       <ParticleName items={items} label={t.morph.label} />
     </section>

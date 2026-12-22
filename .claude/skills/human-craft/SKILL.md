@@ -10,8 +10,8 @@ o está aquí porque "las webs así lo llevan"? Si es lo segundo, fuera.
 
 ## Diseño y UI
 
-- Un solo momento memorable por pantalla. En la portada son las partículas y en Kinema
-  Nexus el brazo que sigue el cursor; todo lo demás va callado.
+- Un solo momento memorable por pantalla. En la portada son las partículas; todo lo
+  demás va callado.
 - Barlow para el texto y Barlow Semi Condensed para títulos y botones. Al pasar el cursor,
   botones y enlaces comparten un barrido de izquierda a derecha (`.btn`, `.link`, `.sweep`).
 - Nada de gradientes de relleno (morado/azul neón, halos de color detrás de cada bloque)
@@ -31,7 +31,8 @@ o está aquí porque "las webs así lo llevan"? Si es lo segundo, fuera.
   desiguales cuando el contenido lo pide, y aceptar huecos. No meter todo en tarjetas
   iguales: lo secundario puede ser una lista.
 - Movimiento: una entrada orquestada al cargar y respuestas a lo que hace el usuario
-  (abrir, pasar el cursor, copiar). No animar cada sección al hacer scroll ni poner
+  (abrir, pasar el cursor, copiar). Al bajar solo se descubren las fotos
+  (`.reveal`); los textos están siempre visibles. No animar cada sección ni poner
   el mismo efecto hover en todas las tarjetas.
 - Base obligatoria: responsive hasta 360px, foco visible, prefers-reduced-motion,
   contraste AA en claro y oscuro.

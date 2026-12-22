@@ -35,8 +35,6 @@ const va: Dict = {
     moreHeading: "Altres projectes",
     moreSub: "Més xicotets: un de classe i dos que es fan servir cada dia.",
     more: "Com funciona",
-    armHint: "Un dibuix amb dos articulacions: mou el cursor o toca i et segueix. Com el robot de veritat, mai travessa la taula.",
-    armAlt: "Dibuix d'un braç robòtic sobre una taula, amb els angles d'espatla i colze",
     close: "Tancar",
     stack: "Fet amb",
     screens: "Pantalles",

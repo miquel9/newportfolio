@@ -48,8 +48,6 @@ const es = {
     moreHeading: "Otros proyectos",
     moreSub: "Más pequeños: uno de clase y dos que se usan cada día.",
     more: "Cómo funciona",
-    armHint: "Un dibujo con dos articulaciones: mueve el cursor o toca y te sigue. Como el robot de verdad, nunca atraviesa la mesa.",
-    armAlt: "Dibujo de un brazo robótico sobre una mesa, con los ángulos de hombro y codo",
     close: "Cerrar",
     stack: "Hecho con",
     screens: "Pantallas",
