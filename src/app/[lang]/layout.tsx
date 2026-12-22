@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
 import { Backdrop } from "@/components/background/Backdrop";
 import { InlineScript, themeScript } from "@/components/providers/InlineScript";
 import { UIProvider } from "@/components/providers/UIProvider";
 import { site } from "@/content/site";
 import { defaultLang, getDict, hasLang, homeHref, htmlLang, langs, ogLocale, type Lang } from "@/lib/i18n";
+import { fontVariables } from "../fonts";
 import "../globals.css";
-
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
 
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
@@ -53,7 +50,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = resolveLang((await params).lang);
   return (
-    <html lang={htmlLang[lang]} data-theme="dark" className={`${geist.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang={htmlLang[lang]} data-theme="dark" className={fontVariables} suppressHydrationWarning>
       <head>
         <InlineScript html={themeScript} />
       </head>

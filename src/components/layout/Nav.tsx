@@ -36,8 +36,8 @@ export function Nav({ lang, t }: Props) {
         open || scrolled ? "border-line bg-bg" : "border-transparent"
       }`}
     >
-      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center px-5">
-        <a href="#inicio" className="py-3 font-semibold tracking-tight text-fg">
+      <nav aria-label={t.main} className="mx-auto flex h-16 max-w-6xl items-center px-5">
+        <a href="#inicio" className="whitespace-nowrap py-3 font-display text-lg font-semibold text-fg sm:text-xl">
           Miquel Navarrete
         </a>
 

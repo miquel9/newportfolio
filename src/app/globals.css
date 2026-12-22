@@ -20,6 +20,7 @@
   --cyan: #38d9f0;
   --signal: #ffb224;
   --ok: #3ddc97;
+  --danger: #ff7b7b;
   --glow: 75 132 255;
 }
 
@@ -41,6 +42,7 @@
   --cyan: #0a8ca3;
   --signal: #a65f00;
   --ok: #0c8a5a;
+  --danger: #b3261e;
   --glow: 31 91 255;
 }
 
@@ -61,8 +63,13 @@
   --color-cyan: var(--cyan);
   --color-signal: var(--signal);
   --color-ok: var(--ok);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+  --color-danger: var(--danger);
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-semi), var(--font-barlow), ui-sans-serif, sans-serif;
+  /* Barlow tiene la x más baja que otras: un punto más de tamaño para que se lea igual */
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -77,7 +84,7 @@ html {
 body {
   color: var(--fg);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
+  font-size: var(--text-base);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -94,10 +101,53 @@ body {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
 }
 
-.font-mono {
-  font-feature-settings: "calt", "liga", "zero";
+/* Botones y enlaces comparten gesto: el color entra barriendo de izquierda a derecha,
+   igual que la medición del Medidor. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: linear-gradient(var(--fg), var(--fg)) left / 0% 100% no-repeat var(--accent);
+    transition: background-size 280ms ease-out, transform 120ms ease-out;
+  }
+  .sweep {
+    background: linear-gradient(var(--accent), var(--accent)) left 100% / 0% 2px no-repeat;
+    transition: background-size 280ms ease-out;
+  }
+  .btn:active { transform: translateY(2px); }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    color: var(--fg);
+    background:
+      linear-gradient(var(--accent), var(--accent)) left calc(100% - 8px) / 0% 2px no-repeat,
+      linear-gradient(var(--line-strong), var(--line-strong)) left calc(100% - 8px) / 100% 2px no-repeat;
+    transition: background-size 280ms ease-out;
+  }
+  @media (hover: hover) {
+    .btn:hover { background-size: 100% 100%; }
+    .group:hover .sweep { background-size: 100% 2px; }
+    .link:hover { background-size: 100% 2px, 100% 2px; }
+  }
 }
 
 .logo-mask {

@@ -10,18 +10,19 @@ o está aquí porque "las webs así lo llevan"? Si es lo segundo, fuera.
 
 ## Diseño y UI
 
-- Un solo momento memorable por pantalla. En la home son las partículas del inicio (nombre y proyectos), con el fondo de puntos detrás; todo lo
-  demás va callado.
+- Un solo momento memorable por pantalla. En la portada son las partículas y en Kinema
+  Nexus el brazo que sigue el cursor; todo lo demás va callado.
+- Barlow para el texto y Barlow Semi Condensed para títulos y botones. Al pasar el cursor,
+  botones y enlaces comparten un barrido de izquierda a derecha (`.btn`, `.link`, `.sweep`).
 - Nada de gradientes de relleno (morado/azul neón, halos de color detrás de cada bloque)
   ni sombras grandes y difusas. Se separan las cosas con espacio y, si hace falta,
   un borde de 1px.
-- Radios con jerarquía: botones y campos pequeños, tarjetas un poco más, contenedores
-  grandes casi rectos. Nunca el mismo radio en todo.
+- Botones, campos e imágenes casi rectos (3px como mucho). El radio grande queda para lo
+  que flota encima de la página: ficha de proyecto y buscador.
 - Etiquetas y numeración solo cuando dicen algo. Nada de "01 —— SECCIÓN" encima de
   cada título, ni mayúsculas con tracking como decoración. Números solo si el contenido
   es una secuencia real (pasos, fechas).
-- Monoespaciada solo para lo que es código o dato técnico real (stack, una cifra medida).
-  No para cualquier texto pequeño. Sin cadenas "A · B · C" por defecto.
+- Sin monoespaciada como adorno. Sin cadenas "A · B · C" por defecto.
 - Nada de datos inventados para dar ambiente: coordenadas, hashes, fps, contadores,
   "confianza 0.97", llamadas de función de pega. Si un dato aparece, es verdad.
 - Titulares: el peso y el tamaño hacen el trabajo. No colorear una palabra o una línea

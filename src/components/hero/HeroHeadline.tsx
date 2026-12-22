@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 export function HeroHeadline({ lines }: { lines: string[] }) {
   const reduce = useReducedMotion();
   return (
-    <h1 className="text-[clamp(2.75rem,7.4vw,5.4rem)] font-semibold leading-[1.1] tracking-[-0.045em]">
+    <h1 className="text-[clamp(2.9rem,7.8vw,6rem)] leading-[1.04] tracking-[-0.02em]">
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden pb-[0.06em]">
           <motion.span

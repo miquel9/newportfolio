@@ -8,6 +8,7 @@ const va: Dict = {
   },
   skip: "Saltar al contingut",
   nav: {
+    main: "Principal",
     projects: "Projectes",
     skills: "El que faig",
     about: "Sobre mi",
@@ -21,8 +22,8 @@ const va: Dict = {
     intro: "Soc Miquel, estudiant d'Enginyeria Informàtica a la UPV.",
     lines: ["Robòtica, visió", "artificial i", "apps web."],
     sub: "A la carrera veig programació, xarxes, sistemes operatius i bases de dades; fora de classe em centre en visió per computador i robòtica. Ara estic a DAIDALONIC desenvolupant la part de visió de Kinema Nexus: el sistema que segueix els moviments d'una persona amb una càmera i els convertix en angles per a un braç robòtic UR5.",
-    primary: "Escriu-me",
-    secondary: "Veure projectes",
+    primary: "Veure projectes",
+    secondary: "Escriu-me",
   },
   morph: {
     label: "El meu nom i els meus projectes dibuixats amb partícules",
@@ -33,7 +34,9 @@ const va: Dict = {
     heading: "Projectes",
     moreHeading: "Altres projectes",
     moreSub: "Més xicotets: un de classe i dos que es fan servir cada dia.",
-    open: "Veure detall",
+    more: "Com funciona",
+    armHint: "Un dibuix amb dos articulacions: mou el cursor o toca i et segueix. Com el robot de veritat, mai travessa la taula.",
+    armAlt: "Dibuix d'un braç robòtic sobre una taula, amb els angles d'espatla i colze",
     close: "Tancar",
     stack: "Fet amb",
     screens: "Pantalles",
@@ -169,7 +172,7 @@ const va: Dict = {
   about: {
     heading: "Sobre mi",
     statement:
-      "M'interessa el que passa quan el programari ix de la pantalla: una càmera que entén el que veu, un robot que repeteix un gest, un flux que treballa sol. I també les eines xicotetes que un negoci fa servir cada dia.",
+      "M'agrada vore funcionar fora de la pantalla el que programe. Un robot que copia el meu braç, per exemple, o un programa amb què una fusteria fa els seus pressupostos.",
     timeline: [
       { when: "Ara", title: "DAIDALONIC, Kinema Nexus", text: "Estic a l'equip de robòtica i visió que teleopera un braç industrial UR5." },
       { when: "En curs", title: "Grau en Enginyeria Informàtica", text: "Universitat Politècnica de València." },
@@ -184,8 +187,8 @@ const va: Dict = {
     },
   },
   contact: {
-    heading: "Tens alguna cosa al cap?",
-    sub: "Si tens un projecte, una oferta de pràctiques o una pregunta sobre alguna cosa d'ací, escriu-me.",
+    heading: "Escriu-me i en parlem",
+    sub: "Per un projecte, unes pràctiques o qualsevol dubte sobre el que hi ha en esta pàgina.",
     copy: "Copiar correu",
     copied: "Copiat",
     legend: "De què vols parlar",

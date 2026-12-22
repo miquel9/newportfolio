@@ -8,6 +8,7 @@ const en: Dict = {
   },
   skip: "Skip to content",
   nav: {
+    main: "Main",
     projects: "Projects",
     skills: "What I do",
     about: "About",
@@ -21,8 +22,8 @@ const en: Dict = {
     intro: "I'm Miquel, a Computer Engineering student at UPV in Valencia.",
     lines: ["Robotics,", "computer vision", "and web apps."],
     sub: "At university I cover programming, networks, operating systems and databases; outside class I focus on computer vision and robotics. Right now I'm at DAIDALONIC building the vision side of Kinema Nexus: a system that follows a person's movements with a camera and turns them into joint angles for a UR5 robotic arm.",
-    primary: "Email me",
-    secondary: "See projects",
+    primary: "See projects",
+    secondary: "Email me",
   },
   morph: {
     label: "My name and my projects drawn with particles",
@@ -33,7 +34,9 @@ const en: Dict = {
     heading: "Projects",
     moreHeading: "Other projects",
     moreSub: "Smaller ones: a university assignment and two that get used every day.",
-    open: "View details",
+    more: "How it works",
+    armHint: "A drawing with two joints: move the cursor or tap and it follows you. Like the real robot, it never goes through the table.",
+    armAlt: "Drawing of a robot arm on a table, with its shoulder and elbow angles",
     close: "Close",
     stack: "Built with",
     screens: "Screens",
@@ -169,7 +172,7 @@ const en: Dict = {
   about: {
     heading: "About",
     statement:
-      "I'm interested in what happens when software leaves the screen: a camera that understands what it sees, a robot that repeats a gesture, a flow that runs on its own. And also the small tools a business uses every day.",
+      "I like seeing what I code work away from the screen. A robot that copies my arm, for example, or a program a carpentry workshop uses to write its quotes.",
     timeline: [
       { when: "Now", title: "DAIDALONIC, Kinema Nexus", text: "I'm on the robotics and vision team that teleoperates an industrial UR5 arm." },
       { when: "Ongoing", title: "BSc in Computer Engineering", text: "Universitat Politècnica de València." },
@@ -184,8 +187,8 @@ const en: Dict = {
     },
   },
   contact: {
-    heading: "Got something in mind?",
-    sub: "If you have a project, an internship offer or a question about anything here, email me.",
+    heading: "Email me and we'll talk",
+    sub: "About a project, an internship or any question about what's on this page.",
     copy: "Copy email",
     copied: "Copied",
     legend: "What would you like to talk about",

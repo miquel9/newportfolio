@@ -9,8 +9,9 @@ Toda la web se prerenderiza como estática y se despliega en Vercel sin configur
 
 Hay dos cosas que se mueven. En el inicio, unas partículas (Three.js, cargado bajo demanda) forman
 mi nombre y luego la silueta de cada proyecto; al pulsar se abre su ficha. Detrás, un terreno de
-puntos estilo LiDAR en canvas que avanza con el scroll y reacciona al cursor. Todo lo demás va callado: Geist para el texto, JetBrains Mono solo
-para datos técnicos reales y cobalto como único color de acento. Las reglas de diseño, texto y
+puntos estilo LiDAR en canvas que avanza con el scroll y reacciona al cursor. En Kinema Nexus hay un brazo dibujado que
+sigue el cursor. Todo lo demás va callado: Barlow para el texto, Barlow Semi Condensed para los
+títulos y cobalto como único color de acento. Las reglas de diseño, texto y
 código están en [`.claude/skills/human-craft/SKILL.md`](.claude/skills/human-craft/SKILL.md).
 
 - `⌘K` / `Ctrl+K` abre la paleta de comandos (navegación, proyectos, tema, idioma, copiar correo).

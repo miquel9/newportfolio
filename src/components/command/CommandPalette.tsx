@@ -185,7 +185,6 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
               className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-surface-solid shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)]"
             >
               <div className="flex items-center gap-3 border-b border-line px-4">
-                <span className="font-mono text-sm text-accent">›</span>
                 <input
                   ref={input}
                   value={query}
@@ -201,7 +200,7 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
                   aria-autocomplete="list"
                   className="h-14 w-full bg-transparent text-base text-fg placeholder:text-fg-3 focus:outline-none"
                 />
-                <kbd className="rounded-md border border-line px-1.5 py-0.5 font-mono text-xs text-fg-3">esc</kbd>
+                <kbd className="rounded-md border border-line px-1.5 py-0.5 text-xs text-fg-3">esc</kbd>
               </div>
 
               <ul ref={list} id="cmd-list" role="listbox" aria-label={t.title} className="max-h-[min(420px,55vh)] overflow-y-auto overscroll-contain p-2">
@@ -263,7 +262,7 @@ export function CommandPalette({ lang, t, nav, titles }: Props) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-6 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-xl border border-line-strong bg-surface-solid px-4 py-2.5 font-mono text-xs text-fg shadow-2xl"
+            className="fixed bottom-6 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-xl border border-line-strong bg-surface-solid px-4 py-2.5 text-sm text-fg shadow-2xl"
           >
             <Check className="size-3.5 text-ok" aria-hidden />
             {toast}

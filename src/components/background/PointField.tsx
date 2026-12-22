@@ -124,6 +124,8 @@ export function PointField() {
       travel += dt * 0.00018 + scrollVel * 0.0022;
 
       ctx.clearRect(0, 0, w, h);
+      // Pasada la portada el terreno se atenúa: detrás de texto largo los puntos estorban
+      ctx.globalAlpha = 1 - 0.65 * Math.min(1, scrollY / h);
       while (ripples.length && now - ripples[0].born > RIPPLE_LIFE) ripples.shift();
 
       const horizon = h * 0.42;

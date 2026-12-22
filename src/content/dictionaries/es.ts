@@ -21,6 +21,7 @@ const es = {
   },
   skip: "Saltar al contenido",
   nav: {
+    main: "Principal",
     projects: "Proyectos",
     skills: "Lo que hago",
     about: "Sobre mí",
@@ -34,8 +35,8 @@ const es = {
     intro: "Soy Miquel, estudiante de Ingeniería Informática en la UPV.",
     lines: ["Robótica, visión", "artificial y", "desarrollo web."],
     sub: "En la carrera veo programación, redes, sistemas operativos y bases de datos; fuera de clase me centro en visión por computador y robótica. Ahora estoy en DAIDALONIC desarrollando la parte de visión de Kinema Nexus: el sistema que sigue los movimientos de una persona con una cámara y los convierte en ángulos para un brazo robótico UR5.",
-    primary: "Escríbeme",
-    secondary: "Ver proyectos",
+    primary: "Ver proyectos",
+    secondary: "Escríbeme",
   },
   morph: {
     label: "Mi nombre y mis proyectos dibujados con partículas",
@@ -46,7 +47,9 @@ const es = {
     heading: "Proyectos",
     moreHeading: "Otros proyectos",
     moreSub: "Más pequeños: uno de clase y dos que se usan cada día.",
-    open: "Ver detalle",
+    more: "Cómo funciona",
+    armHint: "Un dibujo con dos articulaciones: mueve el cursor o toca y te sigue. Como el robot de verdad, nunca atraviesa la mesa.",
+    armAlt: "Dibujo de un brazo robótico sobre una mesa, con los ángulos de hombro y codo",
     close: "Cerrar",
     stack: "Hecho con",
     screens: "Pantallas",
@@ -182,7 +185,7 @@ const es = {
   about: {
     heading: "Sobre mí",
     statement:
-      "Me interesa lo que pasa cuando el software sale de la pantalla: una cámara que entiende lo que ve, un robot que repite un gesto, un flujo que trabaja solo. Y también las herramientas pequeñas que un negocio usa todos los días.",
+      "Me gusta ver funcionar fuera de la pantalla lo que programo. Un robot que copia mi brazo, por ejemplo, o un programa con el que una carpintería hace sus presupuestos.",
     timeline: [
       { when: "Ahora", title: "DAIDALONIC, Kinema Nexus", text: "Estoy en el equipo de robótica y visión que teleopera un brazo industrial UR5." },
       { when: "En curso", title: "Grado en Ingeniería Informática", text: "Universitat Politècnica de València." },
@@ -197,8 +200,8 @@ const es = {
     } satisfies Record<StackGroupId, string>,
   },
   contact: {
-    heading: "¿Tienes algo en mente?",
-    sub: "Si tienes un proyecto, una oferta de prácticas o una pregunta sobre algo de lo que hay aquí, escríbeme.",
+    heading: "Escríbeme y hablamos",
+    sub: "Por un proyecto, unas prácticas o cualquier duda sobre lo que hay en esta página.",
     copy: "Copiar correo",
     copied: "Copiado",
     legend: "Sobre qué quieres hablar",

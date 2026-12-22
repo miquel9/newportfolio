@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
 import { Backdrop } from "@/components/background/Backdrop";
 import { NotFoundView } from "@/components/layout/NotFoundView";
 import { InlineScript, themeScript } from "@/components/providers/InlineScript";
+import { fontVariables } from "./fonts";
 import "./globals.css";
-
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "404 · Miquel Navarrete",
@@ -14,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="es" data-theme="dark" className={`${geist.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="es" data-theme="dark" className={fontVariables} suppressHydrationWarning>
       <head>
         <InlineScript html={themeScript} />
       </head>

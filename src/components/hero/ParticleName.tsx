@@ -31,11 +31,11 @@ const dot = (x: Ctx, cx: number, cy: number, r: number) => {
 
 const draw: Record<ShapeKey, (x: Ctx, font: string) => void> = {
   name: (x, font) => {
-    x.font = `600 76px ${font}`;
+    x.font = `600 120px ${font}`;
     x.textAlign = "center";
     x.textBaseline = "middle";
-    x.fillText("Miquel", CX, DH / 2 - 44);
-    x.fillText("Navarrete", CX, DH / 2 + 44);
+    x.fillText("Miquel", CX, DH / 2 - 56);
+    x.fillText("Navarrete", CX, DH / 2 + 56);
   },
   kinema: (x) => {
     const bx = CX - 40;
@@ -189,7 +189,7 @@ export function ParticleName({ items, label }: { items: MorphItem[]; label: stri
       if (disposed) return;
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const font = getComputedStyle(document.body).fontFamily;
+      const font = getComputedStyle(el).fontFamily;
       const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       const scene = new THREE.Scene();
@@ -414,7 +414,7 @@ export function ParticleName({ items, label }: { items: MorphItem[]; label: stri
   return (
     <figure aria-label={label}>
       <div ref={wrap} className="relative aspect-[16/10] w-full lg:aspect-[4/3]">
-        <canvas ref={canvas} aria-hidden onClick={open} className="absolute inset-0 size-full cursor-pointer" />
+        <canvas ref={canvas} aria-hidden onClick={open} className="absolute inset-0 size-full cursor-pointer font-display" />
       </div>
       <figcaption>
         <button

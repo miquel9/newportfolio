@@ -10,7 +10,7 @@ import type { Dict } from "@/lib/i18n";
 const DRAFT_KEY = "contact-draft";
 
 const field =
-  "mt-2 w-full rounded-lg border border-line bg-bg-2 px-3.5 py-3 text-fg placeholder:text-fg-3 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
+  "mt-2 w-full rounded-[3px] border border-line-strong bg-bg-2 px-3.5 py-3 text-fg placeholder:text-fg-3 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
 
 export function Contact({ t }: { t: Dict["contact"] }) {
   const [topic, setTopic] = useState(0);
@@ -61,10 +61,10 @@ export function Contact({ t }: { t: Dict["contact"] }) {
   };
 
   return (
-    <section id="contacto" aria-labelledby="contacto-title" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 md:py-28">
+    <section id="contacto" aria-labelledby="contacto-title" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 md:py-28">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
         <div>
-          <h2 id="contacto-title" className="text-balance text-[clamp(2.5rem,6vw,4.6rem)] font-semibold leading-[1.1] tracking-[-0.04em]">
+          <h2 id="contacto-title" className="text-balance text-[clamp(2.75rem,7vw,5rem)] leading-[1.02]">
             {t.heading}
           </h2>
           <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-fg-2">{t.sub}</p>
@@ -80,7 +80,7 @@ export function Contact({ t }: { t: Dict["contact"] }) {
               <button
                 type="button"
                 onClick={copy}
-                className="inline-flex h-11 items-center gap-1.5 rounded-md border border-line px-3 text-sm text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
+                className="inline-flex h-11 items-center gap-1.5 rounded-[3px] border border-line-strong px-3 text-sm text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span key={copied ? "y" : "n"} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex items-center gap-1.5">
@@ -120,16 +120,15 @@ export function Contact({ t }: { t: Dict["contact"] }) {
           </div>
         </div>
 
-        <form onSubmit={submit} noValidate className="rounded-xl border border-line bg-surface-solid">
-            <div className="space-y-6 p-5 md:p-7">
+        <form onSubmit={submit} noValidate className="space-y-7">
               <fieldset>
-                <legend className="text-sm font-medium text-fg">{t.legend}</legend>
+                <legend className="font-medium text-fg">{t.legend}</legend>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {t.topics.map((tp, i) => (
                     <label
                       key={tp}
-                      className={`inline-flex min-h-11 items-center rounded-md border px-3 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
-                        topic === i ? "border-accent bg-accent/10 text-fg" : "border-line text-fg-2 hover:border-line-strong hover:text-fg"
+                      className={`inline-flex min-h-11 items-center rounded-[3px] border px-3 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
+                        topic === i ? "border-accent bg-accent/10 text-fg" : "border-line-strong text-fg-2 hover:border-fg-3 hover:text-fg"
                       }`}
                     >
                       <input type="radio" name="topic" value={i} checked={topic === i} onChange={() => setTopic(i)} className="sr-only" />
@@ -139,13 +138,13 @@ export function Contact({ t }: { t: Dict["contact"] }) {
                 </div>
               </fieldset>
               <div>
-                <label htmlFor={`${ids}-name`} className="text-sm font-medium text-fg">
+                <label htmlFor={`${ids}-name`} className="font-medium text-fg">
                   {t.nameLabel}
                 </label>
                 <input ref={nameRef} id={`${ids}-name`} name="name" autoComplete="name" onInput={saveDraft} placeholder={t.namePh} className={field} />
               </div>
               <div>
-                <label htmlFor={`${ids}-msg`} className="text-sm font-medium text-fg">
+                <label htmlFor={`${ids}-msg`} className="font-medium text-fg">
                   {t.msgLabel}
                 </label>
                 <textarea
@@ -160,19 +159,18 @@ export function Contact({ t }: { t: Dict["contact"] }) {
                   onBlur={(e) => e.target.value && e.target.value.trim().length < 10 && setError(t.error)}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={`${ids}-help`}
-                  className={`${field} resize-y ${error ? "border-[#ff5d5d]" : ""}`}
+                  className={`${field} resize-y ${error ? "border-danger" : ""}`}
                 />
-                <p id={`${ids}-help`} className={`mt-2 text-sm ${error ? "text-[#ff6b6b]" : "text-fg-3"}`} role={error ? "alert" : undefined}>
+                <p id={`${ids}-help`} className={`mt-2 text-sm ${error ? "text-danger" : "text-fg-3"}`} role={error ? "alert" : undefined}>
                   {error || t.help}
                 </p>
               </div>
               <button
                 type="submit"
-                className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-accent font-medium text-accent-ink transition-colors hover:bg-accent-strong sm:w-auto sm:px-5"
+                className="btn w-full sm:w-auto"
               >
                 {t.send}
               </button>
-            </div>
         </form>
       </div>
     </section>

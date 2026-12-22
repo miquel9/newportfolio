@@ -24,17 +24,11 @@ export function Hero({ t, lang }: { t: Pick<Dict, "hero" | "morph" | "projects">
         <p className="mb-6 text-fg-2">{h.intro}</p>
         <HeroHeadline lines={h.lines} />
         <p className="mt-8 max-w-[52ch] text-pretty text-lg leading-relaxed text-fg-2">{h.sub}</p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <a
-            href="#contacto"
-            className="inline-flex h-11 items-center rounded-lg bg-accent px-5 font-medium text-accent-ink transition-colors hover:bg-accent-strong"
-          >
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
+          <a href="#proyectos" className="btn">
             {h.primary}
           </a>
-          <a
-            href="#proyectos"
-            className="inline-flex h-11 items-center rounded-lg border border-line-strong px-5 font-medium text-fg transition-colors hover:border-fg-3"
-          >
+          <a href="#contacto" className="link">
             {h.secondary}
           </a>
         </div>

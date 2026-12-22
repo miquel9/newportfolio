@@ -116,7 +116,10 @@ function SheetBody({
   return (
     <>
       <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 text-sm text-fg-3">
-        <span className="truncate">{text.status}</span>
+        <span className={`flex min-w-0 items-center gap-2 ${p.award ? "text-signal" : ""}`}>
+          {p.award ? <Trophy className="size-4 shrink-0" aria-hidden /> : null}
+          <span className="truncate">{text.status}</span>
+        </span>
         <div className="flex items-center gap-1">
           <Tip label={t.prev}>
             <button type="button" onClick={onPrev} aria-label={t.prev} className="grid size-11 place-items-center rounded-lg text-fg-2 hover:bg-surface-2 hover:text-fg">
@@ -130,20 +133,14 @@ function SheetBody({
           </Tip>
           <button type="button" onClick={onClose} aria-label={t.close} className="ml-1 flex h-11 items-center gap-1.5 rounded-lg border border-line px-2 text-fg-2 hover:border-line-strong hover:text-fg">
             <X className="size-3.5" aria-hidden />
-            <kbd className="font-mono text-xs">esc</kbd>
+            <kbd className="text-xs">esc</kbd>
           </button>
         </div>
       </header>
 
       <div className="flex-1 overflow-y-auto overscroll-contain">
         <div className="px-5 pb-6 pt-6 md:px-8">
-          {p.award ? (
-            <p className="mb-3 flex items-center gap-2 text-sm text-signal">
-              <Trophy className="size-4" aria-hidden />
-              {text.status}
-            </p>
-          ) : null}
-          <h2 id="sheet-title" className="text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 id="sheet-title" className="text-3xl md:text-4xl">
             {text.title}
           </h2>
           <p className="mt-2 text-lg text-fg-2">{text.kind}</p>
