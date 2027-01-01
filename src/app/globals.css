@@ -6,6 +6,8 @@
   --mono: var(--font-jetbrains), ui-monospace, monospace;
   --gutter: clamp(16px, 2vw, 28px);
   --stops: 9;
+  --on: #fff;
+  --off: #000;
   --out: cubic-bezier(.2, .7, .1, 1);
 }
 
@@ -30,16 +32,20 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .stage { position: fixed; inset: 0; }
 .stage canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
-.stage[data-state="flat"] canvas { display: none; }
+.stage[data-state="flat"] canvas { visibility: hidden; }
 .stage .flat { position: absolute; inset: 22% 32%; width: 36%; height: 50%; object-fit: contain; }
+.stage[data-state="loading"] .flat { animation: late .6s 7s backwards; }
+@keyframes late { from { opacity: 0; } }
 
 /* El texto invierte lo que tiene detrás, así que sirve igual sobre papel y sobre tinta */
-.hud { position: fixed; inset: 0; color: #fff; mix-blend-mode: difference; pointer-events: none; }
-.stage[data-state="flat"] + .hud { mix-blend-mode: normal; }
+.hud { position: fixed; inset: 0; color: var(--on); mix-blend-mode: difference; pointer-events: none; }
+.hud[data-plain] { mix-blend-mode: normal; }
+.hud[data-plain][data-tone="paper"] { --on: var(--ink); --off: var(--paper); }
+.stage[data-state="flat"] + .hud { --on: #fff; --off: #000; mix-blend-mode: normal; }
 .hud a, .hud button, .hud input, .hud textarea, .hud label { pointer-events: auto; }
-.hud :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hud :focus-visible { outline: 2px solid var(--on); outline-offset: 3px; }
 .hud > :not(.top) { transition: opacity .6s; }
-.hud[data-state="loading"] > :not(.top) { opacity: 0; }
+.hud[data-state="loading"] > :not(.top) { animation: late .6s 7s backwards; }
 @media (min-aspect-ratio: 6/5) { .hud[data-covered] > :not(.top) { opacity: 0; transition-duration: .2s; } }
 
 .top { position: absolute; inset: 0 0 auto; display: flex; gap: 32px; padding: var(--gutter); font: 12px/1.3 var(--mono); }
@@ -80,7 +86,7 @@ img { display: block; max-width: 100%; height: auto; }
 .label.stack { margin-top: 20px; margin-bottom: 4px; }
 p.stack { font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.34; }
 
-.pill { display: inline-block; padding: 13px 20px; border-radius: 999px; background: #fff; color: #000; font-size: 15px; font-weight: 600; line-height: 1.1; white-space: nowrap; transition: scale .2s; }
+.pill { display: inline-block; padding: 13px 20px; border-radius: 999px; background: var(--on); color: var(--off); font-size: 15px; font-weight: 600; line-height: 1.1; white-space: nowrap; transition: scale .2s; }
 .pill:hover { scale: 1.04; }
 .pill:active { scale: .98; }
 .pill:disabled { opacity: .6; cursor: default; scale: none; }
@@ -89,8 +95,8 @@ p.stack { font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.34; }
 .hint { font: 12px var(--mono); opacity: .78; }
 
 .cue { position: absolute; left: 50%; translate: -50%; bottom: calc(var(--gutter) + 52px); display: flex; align-items: center; gap: 12px; white-space: nowrap; font: 600 12px var(--mono); }
-.mouse { position: relative; width: 20px; height: 32px; border: 2px solid #fff; border-radius: 11px; }
-.mouse::after { content: ""; position: absolute; left: 50%; top: 5px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #fff; animation: wheel 1.5s cubic-bezier(.5, 0, .2, 1) infinite; }
+.mouse { position: relative; width: 20px; height: 32px; border: 2px solid var(--on); border-radius: 11px; }
+.mouse::after { content: ""; position: absolute; left: 50%; top: 5px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--on); animation: wheel 1.5s cubic-bezier(.5, 0, .2, 1) infinite; }
 @keyframes wheel { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(11px); } }
 .by-touch { display: none; }
 @media (hover: none) { .by-mouse { display: none; } .by-touch { display: inline; } .mouse::after { animation-direction: reverse; } }
@@ -99,20 +105,20 @@ p.stack { font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.34; }
 .rail { position: absolute; inset: auto 0 0; padding: 0 var(--gutter) var(--gutter); }
 .track { position: relative; height: 24px; pointer-events: auto; cursor: pointer; touch-action: none; --x: calc((var(--at, 0) + .5) / var(--stops) * 100%); }
 .track::before, .track::after { content: ""; position: absolute; left: 0; top: 50%; height: 1px; }
-.track::before { right: 0; background: #ffffff47; }
-.track::after { width: var(--x); height: 2px; margin-top: -.5px; background: #fff; }
-.knob { position: absolute; z-index: 1; top: 50%; left: var(--x); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; transition: scale .2s; }
+.track::before { right: 0; background: var(--on); opacity: .28; }
+.track::after { width: var(--x); height: 2px; margin-top: -.5px; background: var(--on); }
+.knob { position: absolute; z-index: 1; top: 50%; left: var(--x); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--on); transition: scale .2s; }
 .track:hover .knob { scale: 1.5; }
 .rail ol { display: grid; grid-template-columns: repeat(var(--stops), minmax(0, 1fr)); }
 .rail button { width: 100%; padding: 2px 4px 6px; font: 12px/1.35 var(--mono); text-align: center; opacity: .62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .25s; }
 .rail button:hover, .rail button[aria-current] { opacity: 1; }
 .rail button[aria-current] { font-weight: 700; }
-.tip { position: absolute; top: 0; left: 0; padding: 6px 10px 7px; border-radius: 6px; background: #fff; color: #000; font: 12px/1 var(--mono); white-space: nowrap; }
+.tip { position: absolute; top: 0; left: 0; padding: 6px 10px 7px; border-radius: 6px; background: var(--on); color: var(--off); font: 12px/1 var(--mono); white-space: nowrap; }
 
 .contact { display: grid; gap: 14px; }
 .contact label { display: block; font: 13px/1.4 var(--mono); }
-.contact input:not(.sr), .contact textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 0; border: 0; border-bottom: 1px solid #ffffff80; border-radius: 0; background: none; font: 16px/1.4 var(--sans); resize: none; }
-.contact :is(input, textarea):focus { outline: 0; border-bottom: 2px solid #fff; padding-bottom: 7px; }
+.contact input:not(.sr), .contact textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--on); border-radius: 0; background: none; font: 16px/1.4 var(--sans); resize: none; }
+.contact :is(input, textarea):focus { outline: 0; border-bottom: 2px solid var(--on); padding-bottom: 7px; }
 .contact small { font-size: 12px; opacity: .72; }
 .contact .pill { justify-self: start; }
 .form-status { font-size: 14px; line-height: 1.4; }
@@ -195,6 +201,7 @@ p.stack { font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.34; }
   .role { margin-top: 4px; font-size: 12px; }
   .about { margin-top: 10px; font-size: 17px; }
   .work { margin-top: 8px; }
+  .stage .flat { inset: 9% 6% auto; width: 88%; height: 40%; }
   .cue, .did, .label.stack, p.stack { display: none; }
   .pill.open { margin-top: 0; }
   .rail button { font-size: 11px; }

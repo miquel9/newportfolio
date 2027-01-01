@@ -33,8 +33,11 @@ export function Portfolio({ lang, t }: { lang: Lang; t: Dict }) {
 
   useEffect(() => {
     let cancelled = false;
-    // Si el escenario tarda demasiado, que al menos se pueda leer la página
-    const patience = setTimeout(() => setState((s) => (s === "loading" ? "ready" : s)), 7000);
+    let lost = false;
+    // Si el escenario tarda demasiado se enseñan las fotos, y se cambia a él en cuanto esté
+    const patience = setTimeout(() => setState((s) => (s === "loading" ? "flat" : s)), 7000);
+    // Opera no siempre mezcla bien el texto con el canvas que tiene debajo: ahí lleva un color normal
+    if (/OPR\/|OPT\/|OPX\/|OPiOS|Opera/.test(navigator.userAgent)) hud.current?.setAttribute("data-plain", "");
     (async () => {
       try {
         const [{ createStage }, { default: fontData }] = await Promise.all([
@@ -52,9 +55,12 @@ export function Portfolio({ lang, t }: { lang: Lang; t: Dict }) {
           reduced: reducedMotion(),
           onReady: () => {
             stage.current?.go(indexRef.current);
-            setState("ready");
+            if (!lost) setState("ready");
           },
-          onLost: () => setState("flat"),
+          onLost: () => {
+            lost = true;
+            setState("flat");
+          },
         });
       } catch {
         // Sin WebGL la página sigue funcionando, con fotos en lugar del escenario
@@ -206,13 +212,13 @@ export function Portfolio({ lang, t }: { lang: Lang; t: Dict }) {
             if (tip.current) tip.current.hidden = true;
           }}
         />
-        {state === "flat" && (
+        {state !== "ready" && (
           // eslint-disable-next-line @next/next/no-img-element
           <img className="flat" src={isProject(current) ? projects[current].media[0].src : "/img/miquel.webp"} alt="" />
         )}
       </div>
 
-      <div ref={hud} className="hud" data-state={state} data-covered={open ? "" : undefined}>
+      <div ref={hud} className="hud" data-state={state} data-tone={index % 2 ? "paper" : "ink"} data-covered={open ? "" : undefined}>
         <header className="top">
           <a href="#intro" onClick={(e) => { e.preventDefault(); go(0); }}>{site.name}</a>
           <nav aria-label={t.ui.contacts}>

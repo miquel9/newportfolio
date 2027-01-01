@@ -42,6 +42,7 @@ export type Stage = ReturnType<typeof createStage>;
 
 export function createStage(canvas: HTMLCanvasElement, { labels, fontData, reduced, onReady, onLost }: StageOptions) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  renderer.debug.onShaderError = () => onLost();
   canvas.addEventListener("webglcontextlost", () => { if (!disposed) onLost(); });
   const small = Math.min(window.innerWidth, window.innerHeight) < 600;
   const total = small ? 60_000 : 110_000;
@@ -232,6 +233,10 @@ export function createStage(canvas: HTMLCanvasElement, { labels, fontData, reduc
       const shapes = font.generateShapes(c, size);
       if (shapes.length) {
         const g = new THREE.ExtrudeGeometry(shapes, { depth: 0.42, bevelEnabled: false, curveSegments: 6 });
+        // El rabillo de la Q baja de la línea y el disco lo taparía: se encoge la letra hasta que apoya entera
+        g.computeBoundingBox();
+        const { min, max } = g.boundingBox!;
+        if (min.y < -0.03 * size) g.translate(0, -min.y, 0).scale(1, max.y / (max.y - min.y), 1);
         g.translate(-width / 2, 0, -0.42);
         const flat = g.attributes.normal.array.slice();
         const angle = (arc + width / 2) / LETTER_RADIUS;
@@ -385,12 +390,21 @@ export function createStage(canvas: HTMLCanvasElement, { labels, fontData, reduc
 
     renderer.render(scene, camera);
 
+    // Hay navegadores que aceptan WebGL y no pintan nada. El fondo nunca es negro puro, así que se nota
+    if (++frames === 20) {
+      const gl = renderer.getContext();
+      const pixel = new Uint8Array(4);
+      gl.readPixels(4, 4, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      if (pixel[0] + pixel[1] + pixel[2] === 0) onLost();
+    }
+
     // Las nubes siguientes se preparan de una en una, cuando no hay transición en marcha
     if (portrait && morph === 1 && prepared < stopIds.length) cloudOf(stopIds[prepared++]);
   }
 
   let last = performance.now();
   let sway = 0;
+  let frames = 0;
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
