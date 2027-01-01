@@ -49,6 +49,13 @@ export function createStage(canvas: HTMLCanvasElement, { labels, fontData, reduc
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
   const font = new Font(fontData);
+  // El rabillo de la Q de Archivo baja de la línea y se hundiría en el disco.
+  // Esta es su O con el rabillo cruzando la esquina y apoyado en la línea, como las demás letras.
+  font.data.glyphs.Q = {
+    ...font.data.glyphs.Q,
+    ha: 690,
+    o: "m 328 -12 q 169 26 234 -12 q 71 142 104 64 q 37 344 37 221 q 71 545 37 466 q 169 661 104 624 q 328 699 234 699 q 487 661 422 699 q 585 545 552 624 q 618 344 618 466 q 572 114 618 200 l 682 0 l 500 0 l 473 18 q 328 -12 412 -12 m 328 123 q 380 133 358 123 l 318 201 l 405 277 l 446 234 q 451 301 451 264 l 451 387 q 444 462 451 429 q 422 518 437 495 q 384 553 407 541 q 328 565 360 565 q 272 553 295 565 q 233 518 248 541 q 212 462 219 495 q 205 387 205 429 l 205 301 q 212 225 205 258 q 233 169 219 192 q 272 135 248 147 q 328 123 295 123",
+  };
 
   const shared = {
     uRes: { value: new THREE.Vector2(1, 1) },
@@ -233,10 +240,6 @@ export function createStage(canvas: HTMLCanvasElement, { labels, fontData, reduc
       const shapes = font.generateShapes(c, size);
       if (shapes.length) {
         const g = new THREE.ExtrudeGeometry(shapes, { depth: 0.42, bevelEnabled: false, curveSegments: 6 });
-        // El rabillo de la Q baja de la línea y el disco lo taparía: se encoge la letra hasta que apoya entera
-        g.computeBoundingBox();
-        const { min, max } = g.boundingBox!;
-        if (min.y < -0.03 * size) g.translate(0, -min.y, 0).scale(1, max.y / (max.y - min.y), 1);
         g.translate(-width / 2, 0, -0.42);
         const flat = g.attributes.normal.array.slice();
         const angle = (arc + width / 2) / LETTER_RADIUS;
