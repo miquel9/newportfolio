@@ -24,7 +24,7 @@ const es = {
   meta: {
     title: "Miquel Navarrete, estudiante de Ingeniería Informática",
     description:
-      "Estudio Ingeniería Informática en la UPV. Aquí están mis proyectos de visión por computador, robótica, automatización con IA y aplicaciones a medida.",
+      "Estudio Ingeniería Informática en la UPV. Aquí están mis proyectos de visión por computador, automatización con IA, aplicaciones a medida y robótica.",
   },
   skip: "Saltar al contenido",
   ui: {
@@ -52,12 +52,12 @@ const es = {
   },
   intro: {
     lead: "Estudiante de Ingeniería Informática en la UPV.",
-    note: "Hago visión por computador, robótica y aplicaciones a medida. Me gusta ver funcionar fuera de la pantalla lo que programo.",
+    note: "Hago visión por computador, aplicaciones a medida y robótica. Me gusta ver funcionar fuera de la pantalla lo que programo.",
     start: "Ver proyectos",
     hint: "o baja",
     pathHeading: "Trayectoria",
     path: [
-      { when: "Ahora", title: "DAIDALONIC", text: "Equipo de robótica y visión, en Kinema Nexus" },
+      { when: "Ahora", title: "DAIDALONIC", text: "Equipo de visión y robótica, en Kinema Nexus" },
       { when: "En curso", title: "Grado en Ingeniería Informática", text: "Universitat Politècnica de València" },
       { when: "2024", title: "Primer premio, Feria Tecnológica UPV", text: "Con la mesa arcade que hice en el Bachillerato" },
     ],

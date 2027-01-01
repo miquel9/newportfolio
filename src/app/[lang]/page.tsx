@@ -16,7 +16,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universitat Politècnica de València" },
     address: { "@type": "PostalAddress", addressLocality: "València", addressCountry: "ES" },
     sameAs: [site.github, site.linkedin],
-    knowsAbout: ["Computer vision", "Artificial intelligence", "Robotics", "Software engineering"],
+    knowsAbout: ["Computer vision", "Artificial intelligence", "Software engineering", "Robotics"],
   };
 
   return (

@@ -1,6 +1,6 @@
 # Miquel Navarrete · portfolio
 
-Portfolio personal: visión por computador, robótica y software a medida.
+Portfolio personal: visión por computador, software a medida y robótica.
 
 **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Three.js · CSS.
 Las páginas se prerenderizan como estáticas. Lo único dinámico es el envío del formulario.

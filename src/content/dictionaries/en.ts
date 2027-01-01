@@ -4,7 +4,7 @@ const en: Dict = {
   meta: {
     title: "Miquel Navarrete, Computer Engineering student",
     description:
-      "I study Computer Engineering at UPV in Valencia. These are my computer vision, robotics, AI automation and custom software projects.",
+      "I study Computer Engineering at UPV in Valencia. These are my computer vision, AI automation, custom software and robotics projects.",
   },
   skip: "Skip to content",
   ui: {
@@ -32,12 +32,12 @@ const en: Dict = {
   },
   intro: {
     lead: "Computer Engineering student at UPV in Valencia.",
-    note: "I work on computer vision, robotics and custom software. I like seeing what I program do something off the screen.",
+    note: "I work on computer vision, custom software and robotics. I like seeing what I program do something off the screen.",
     start: "See projects",
     hint: "or scroll down",
     pathHeading: "So far",
     path: [
-      { when: "Now", title: "DAIDALONIC", text: "Robotics and vision team, on Kinema Nexus" },
+      { when: "Now", title: "DAIDALONIC", text: "Vision and robotics team, on Kinema Nexus" },
       { when: "Ongoing", title: "BSc in Computer Engineering", text: "Universitat Politècnica de València" },
       { when: "2024", title: "First prize, UPV Technology Fair", text: "With the arcade table I built at school" },
     ],

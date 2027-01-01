@@ -4,7 +4,7 @@ const va: Dict = {
   meta: {
     title: "Miquel Navarrete, estudiant d'Enginyeria Informàtica",
     description:
-      "Estudie Enginyeria Informàtica a la UPV. Ací hi ha els meus projectes de visió per computador, robòtica, automatització amb IA i aplicacions a mida.",
+      "Estudie Enginyeria Informàtica a la UPV. Ací hi ha els meus projectes de visió per computador, automatització amb IA, aplicacions a mida i robòtica.",
   },
   skip: "Saltar al contingut",
   ui: {
@@ -32,12 +32,12 @@ const va: Dict = {
   },
   intro: {
     lead: "Estudiant d'Enginyeria Informàtica a la UPV.",
-    note: "Faig visió per computador, robòtica i aplicacions a mida. M'agrada vore funcionar fora de la pantalla el que programe.",
+    note: "Faig visió per computador, aplicacions a mida i robòtica. M'agrada vore funcionar fora de la pantalla el que programe.",
     start: "Veure projectes",
     hint: "o baixa",
     pathHeading: "Trajectòria",
     path: [
-      { when: "Ara", title: "DAIDALONIC", text: "Equip de robòtica i visió, en Kinema Nexus" },
+      { when: "Ara", title: "DAIDALONIC", text: "Equip de visió i robòtica, en Kinema Nexus" },
       { when: "En curs", title: "Grau en Enginyeria Informàtica", text: "Universitat Politècnica de València" },
       { when: "2024", title: "Primer premi, Fira Tecnològica UPV", text: "Amb la taula d'arcade que vaig fer al Batxillerat" },
     ],
