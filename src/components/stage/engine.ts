@@ -35,11 +35,14 @@ export type StageOptions = {
   fontData: FontData;
   reduced: boolean;
   onReady: () => void;
+  /** El navegador ha retirado WebGL, por ejemplo por falta de memoria */
+  onLost: () => void;
 };
 export type Stage = ReturnType<typeof createStage>;
 
-export function createStage(canvas: HTMLCanvasElement, { labels, fontData, reduced, onReady }: StageOptions) {
+export function createStage(canvas: HTMLCanvasElement, { labels, fontData, reduced, onReady, onLost }: StageOptions) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  canvas.addEventListener("webglcontextlost", () => { if (!disposed) onLost(); });
   const small = Math.min(window.innerWidth, window.innerHeight) < 600;
   const total = small ? 60_000 : 110_000;
   const scene = new THREE.Scene();

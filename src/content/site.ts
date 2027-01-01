@@ -7,7 +7,7 @@ export const site = {
   email: "miquelndl@gmail.com",
   github: "https://github.com/miquel9",
   linkedin: "https://www.linkedin.com/in/navarretedelanuza",
-  url: "https://miquelnavarrete.vercel.app",
+  url: "https://navarretedelanuza.vercel.app",
 } as const;
 
 export const projectIds = ["kinema", "medidor", "running", "arcade", "f1gest", "presupuestos", "noticias"] as const;

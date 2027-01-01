@@ -33,6 +33,8 @@ export function Portfolio({ lang, t }: { lang: Lang; t: Dict }) {
 
   useEffect(() => {
     let cancelled = false;
+    // Si el escenario tarda demasiado, que al menos se pueda leer la página
+    const patience = setTimeout(() => setState((s) => (s === "loading" ? "ready" : s)), 7000);
     (async () => {
       try {
         const [{ createStage }, { default: fontData }] = await Promise.all([
@@ -52,6 +54,7 @@ export function Portfolio({ lang, t }: { lang: Lang; t: Dict }) {
             stage.current?.go(indexRef.current);
             setState("ready");
           },
+          onLost: () => setState("flat"),
         });
       } catch {
         // Sin WebGL la página sigue funcionando, con fotos en lugar del escenario
@@ -60,6 +63,7 @@ export function Portfolio({ lang, t }: { lang: Lang; t: Dict }) {
     })();
     return () => {
       cancelled = true;
+      clearTimeout(patience);
       stage.current?.dispose();
       stage.current = null;
     };

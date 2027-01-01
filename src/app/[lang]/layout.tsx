@@ -31,8 +31,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: t.meta.title,
       description: t.meta.description,
       locale: ogLocale[lang],
+      images: [{ url: `/img/og/${lang}.jpg`, width: 1200, height: 630, alt: t.meta.title }],
     },
-    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: [`/img/og/${lang}.jpg`] },
   };
 }
 
