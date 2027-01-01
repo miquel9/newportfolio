@@ -1,20 +1,11 @@
 import { notFound } from "next/navigation";
-import { CommandPalette } from "@/components/command/CommandPalette";
-import { Hero } from "@/components/hero/Hero";
-import { Footer } from "@/components/layout/Footer";
-import { Nav } from "@/components/layout/Nav";
-import { Projects } from "@/components/projects/Projects";
-import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
-import { Skills } from "@/components/sections/Skills";
-import { projectIds, site } from "@/content/site";
+import { Portfolio } from "@/components/Portfolio";
+import { site } from "@/content/site";
 import { getDict, hasLang } from "@/lib/i18n";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLang(lang)) notFound();
-  const t = getDict(lang);
-  const titles = Object.fromEntries(projectIds.map((id) => [id, t.projects[id].title]));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -31,16 +22,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Nav lang={lang} t={t.nav} />
-      <main id="main">
-        <Hero t={t} lang={lang} />
-        <Projects t={t} />
-        <Skills t={t.skills} titles={titles} />
-        <About t={t.about} />
-        <Contact t={t.contact} />
-      </main>
-      <Footer t={t.footer} />
-      <CommandPalette lang={lang} t={t.cmd} nav={t.nav} titles={titles} />
+      <Portfolio lang={lang} t={getDict(lang)} />
     </>
   );
 }

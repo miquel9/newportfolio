@@ -1,7 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Backdrop } from "@/components/background/Backdrop";
-import { InlineScript, themeScript } from "@/components/providers/InlineScript";
-import { UIProvider } from "@/components/providers/UIProvider";
 import { site } from "@/content/site";
 import { defaultLang, getDict, hasLang, homeHref, htmlLang, langs, ogLocale, type Lang } from "@/lib/i18n";
 import { fontVariables } from "../fonts";
@@ -40,29 +37,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#05070b" },
-    { media: "(prefers-color-scheme: light)", color: "#f2f4f8" },
-  ],
-  colorScheme: "dark light",
+  themeColor: "#0c0c0d",
+  colorScheme: "dark",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = resolveLang((await params).lang);
   return (
-    <html lang={htmlLang[lang]} data-theme="dark" className={fontVariables} suppressHydrationWarning>
-      <head>
-        <InlineScript html={themeScript} />
-      </head>
-      <body className="min-h-dvh">
-        <a
-          href="#main"
-          className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-lg bg-accent px-4 py-2 font-medium text-accent-ink transition-transform focus:translate-y-0"
-        >
-          {getDict(lang).skip}
-        </a>
-        <Backdrop />
-        <UIProvider>{children}</UIProvider>
+    <html lang={htmlLang[lang]} className={fontVariables}>
+      <body>
+        <a href="#main" className="skip">{getDict(lang).skip}</a>
+        {children}
       </body>
     </html>
   );

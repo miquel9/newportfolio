@@ -13,13 +13,16 @@ export const site = {
 export const projectIds = ["kinema", "medidor", "running", "arcade", "f1gest", "presupuestos", "noticias"] as const;
 export type ProjectId = (typeof projectIds)[number];
 
+/** Paradas del scroll, en orden. Papel y tinta se alternan según `dark` en components/stage/models.ts. */
+export const stopIds = ["intro", ...projectIds, "contact"] as const;
+export type StopId = (typeof stopIds)[number];
+
 export type Media = { key: string; src: string; w: number; h: number; srcDark?: string };
 
 export type ProjectData = {
   id: ProjectId;
   stack: string[];
   media: Media[];
-  award?: boolean;
 };
 
 export const projects: Record<ProjectId, ProjectData> = {
@@ -51,7 +54,6 @@ export const projects: Record<ProjectId, ProjectData> = {
   },
   arcade: {
     id: "arcade",
-    award: true,
     stack: ["Arduino", "C++", "SketchUp", "Tinkercad"],
     media: [
       { key: "result", src: "/img/arcade/resultado.jpg", w: 1586, h: 1122 },
@@ -74,14 +76,4 @@ export const projects: Record<ProjectId, ProjectData> = {
     stack: ["n8n", "Gemini", "Telegram"],
     media: [{ key: "flow", src: "/img/n8n-workflow.png", w: 1024, h: 469 }],
   },
-};
-
-export const stackGroupIds = ["languages", "vision", "web", "tools"] as const;
-export type StackGroupId = (typeof stackGroupIds)[number];
-
-export const stack: Record<StackGroupId, string[]> = {
-  languages: ["Python", "Java", "C#", "C++", "TypeScript", "JavaScript"],
-  vision: ["OpenCV", "YOLO", "Gemini", "n8n"],
-  web: ["React", "Next.js", "Tailwind CSS", "Flutter"],
-  tools: ["Git", "GitHub", "Linux", "Arduino"],
 };

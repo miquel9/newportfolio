@@ -1,6 +1,6 @@
-import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 
-const text = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
-const display = Barlow_Semi_Condensed({ variable: "--font-barlow-semi", subsets: ["latin"], weight: ["600"], display: "swap" });
+const sans = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
 
-export const fontVariables = `${text.variable} ${display.variable}`;
+export const fontVariables = `${sans.variable} ${mono.variable}`;

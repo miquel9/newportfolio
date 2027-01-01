@@ -16,14 +16,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/", destination: "/es" }];
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

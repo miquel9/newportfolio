@@ -10,32 +10,19 @@ o está aquí porque "las webs así lo llevan"? Si es lo segundo, fuera.
 
 ## Diseño y UI
 
-- Un solo momento memorable por pantalla. En la portada son las partículas; todo lo
-  demás va callado.
-- Barlow para el texto y Barlow Semi Condensed para títulos y botones. Al pasar el cursor,
-  botones y enlaces comparten un barrido de izquierda a derecha (`.btn`, `.link`, `.sweep`).
-- Nada de gradientes de relleno (morado/azul neón, halos de color detrás de cada bloque)
-  ni sombras grandes y difusas. Se separan las cosas con espacio y, si hace falta,
-  un borde de 1px.
-- Botones, campos e imágenes casi rectos (3px como mucho). El radio grande queda para lo
-  que flota encima de la página: ficha de proyecto y buscador.
-- Etiquetas y numeración solo cuando dicen algo. Nada de "01 —— SECCIÓN" encima de
-  cada título, ni mayúsculas con tracking como decoración. Números solo si el contenido
-  es una secuencia real (pasos, fechas).
-- Sin monoespaciada como adorno. Sin cadenas "A · B · C" por defecto.
-- Nada de datos inventados para dar ambiente: coordenadas, hashes, fps, contadores,
-  "confianza 0.97", llamadas de función de pega. Si un dato aparece, es verdad.
-- Titulares: el peso y el tamaño hacen el trabajo. No colorear una palabra o una línea
-  para "darle chispa". Sin flechas pegadas al texto de los botones.
-- Layout: no todo centrado y simétrico. Alinear a la izquierda, dejar columnas
-  desiguales cuando el contenido lo pide, y aceptar huecos. No meter todo en tarjetas
-  iguales: lo secundario puede ser una lista.
-- Movimiento: una entrada orquestada al cargar y respuestas a lo que hace el usuario
-  (abrir, pasar el cursor, copiar). Al bajar solo se descubren las fotos
-  (`.reveal`); los textos están siempre visibles. No animar cada sección ni poner
-  el mismo efecto hover en todas las tarjetas.
+- El escenario 3D es el protagonista: un objeto por parada y nada más compitiendo con él.
+- Papel (`#f3f3f0`) y tinta (`#0c0c0d`) se alternan. El naranja (`#ff730f`) señala una sola cosa
+  dentro de cada objeto, la que se mueve o la que importa.
+- Archivo para el texto, estrecha y muy gruesa para titulares. JetBrains Mono solo para datos
+  cortos: estado, etiquetas de lista, navegación.
+- Los objetos se dibujan con puntos: líneas densas para la forma y punteado ligero para la sombra.
+  Si una cara se llena demasiado, deja de leerse.
+- El titular de cada proyecto es un dato real (± 1,0 mm, 8:00), no un eslogan.
+- Nada de gradientes de relleno, tarjetas iguales ni sombras difusas.
+- Nada de datos inventados para dar ambiente. Si un dato aparece, es verdad.
+- Un gesto de scroll es una parada. No añadir animaciones que retrasen leer el texto.
 - Base obligatoria: responsive hasta 360px, foco visible, prefers-reduced-motion,
-  contraste AA en claro y oscuro.
+  contraste AA sobre papel y sobre tinta.
 
 ## Textos
 
@@ -59,7 +46,7 @@ o está aquí porque "las webs así lo llevan"? Si es lo segundo, fuera.
 - Nada de props, estilos o ramas muertas (`style={{}}`, ternarios que devuelven lo mismo).
 - Nombres claros y en un solo idioma por archivo.
 - Antes de dar algo por hecho: `tsc`, `eslint`, `next build` y revisión en el navegador
-  (escritorio y móvil, oscuro y claro).
+  (escritorio y móvil, los tres idiomas).
 
 ## Checklist rápido
 
